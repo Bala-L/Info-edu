@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Info Edu — UI Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:       #080D20;
+    --navy-2:     #0E1530;
+    --navy-3:     #141D3D;
+    --navy-4:     #1B2550;
+    --indigo:     #4F46E5;
+    --indigo-lt:  #818CF8;
+    --teal:       #0EA5E9;
+    --teal-lt:    #7DD3FC;
+    --amber:      #F59E0B;
+    --amber-lt:   #FDE68A;
+    --green:      #10B981;
+    --green-lt:   #6EE7B7;
+    --coral:      #F43F5E;
+    --coral-lt:   #FDA4AF;
+    --purple:     #8B5CF6;
+    --purple-lt:  #C4B5FD;
+    --text-1:     #F0F3FF;
+    --text-2:     #9BA8CC;
+    --text-3:     #5A6590;
+    --border:     rgba(255,255,255,0.07);
+    --card-bg:    rgba(255,255,255,0.04);
+    --card-hover: rgba(255,255,255,0.08);
+    --font-head:  'Bricolage Grotesque', sans-serif;
+    --font-body:  'DM Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--navy); color: var(--text-1); font-family: var(--font-body); }
+  
+  /* ——— SCREEN SWITCHER ——— */
+  .screen-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy-2);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 24px; flex-wrap: wrap;
+  }
+  .screen-bar span {
+    font-family: var(--font-head); font-size: 15px; font-weight: 700;
+    color: var(--indigo-lt); letter-spacing: -0.3px; margin-right: 12px;
+  }
+  .screen-btn {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text-2); padding: 6px 16px; border-radius: 20px;
+    cursor: pointer; font-family: var(--font-body); font-size: 13px; font-weight: 500;
+    transition: all .18s;
+  }
+  .screen-btn:hover { background: var(--card-hover); color: var(--text-1); }
+  .screen-btn.active {
+    background: var(--indigo); border-color: var(--indigo);
+    color: #fff;
+  }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ——— SHARED NAVBAR ——— */
+  .navbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 64px;
+    background: var(--navy-2); border-bottom: 1px solid var(--border);
+    position: sticky; top: 49px; z-index: 90;
+  }
+  .logo {
+    font-family: var(--font-head); font-size: 22px; font-weight: 800;
+    color: var(--text-1); letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--indigo); display: inline-block; }
+  .logo-dot-2 { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); display: inline-block; }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--text-2);
+    text-decoration: none; transition: color .15s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text-1); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .btn-ghost {
+    padding: 8px 20px; border-radius: 8px; border: 1px solid var(--border);
+    background: transparent; color: var(--text-2); font-size: 13px; font-weight: 500;
+    font-family: var(--font-body); cursor: pointer; transition: all .15s;
+  }
+  .btn-ghost:hover { background: var(--card-hover); color: var(--text-1); }
+  .btn-primary {
+    padding: 8px 20px; border-radius: 8px; border: none;
+    background: var(--indigo); color: #fff; font-size: 13px; font-weight: 600;
+    font-family: var(--font-body); cursor: pointer; transition: all .15s;
+  }
+  .btn-primary:hover { background: #4338ca; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--indigo), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #fff; cursor: pointer;
+  }
+  .notif-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 1px solid var(--border); background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; position: relative;
+  }
+  .notif-btn svg { width: 16px; height: 16px; fill: var(--text-2); }
+  .notif-dot {
+    position: absolute; top: 6px; right: 6px;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--coral); border: 1.5px solid var(--navy-2);
+  }
+
+  /* ——— PAGE WRAPPER ——— */
+  .page { min-height: 100vh; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+  /* ==============================
+     SCREEN 1 — LANDING PAGE
+  ============================== */
+  .hero {
+    padding: 96px 0 80px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 800px 400px at 50% 0%, rgba(79,70,229,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(79,70,229,0.15); border: 1px solid rgba(79,70,229,0.35);
+    color: var(--indigo-lt); font-size: 12px; font-weight: 600;
+    padding: 6px 14px; border-radius: 20px; margin-bottom: 28px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--indigo-lt); }
+  .hero-title {
+    font-family: var(--font-head); font-size: 64px; font-weight: 800;
+    color: var(--text-1); line-height: 1.07; letter-spacing: -2px;
+    max-width: 820px; margin: 0 auto 20px;
+  }
+  .hero-title em { font-style: normal; color: var(--indigo-lt); }
+  .hero-title span { color: var(--teal-lt); }
+  .hero-sub {
+    font-size: 18px; font-weight: 400; color: var(--text-2); line-height: 1.7;
+    max-width: 540px; margin: 0 auto 40px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-hero {
+    padding: 14px 32px; border-radius: 10px; font-size: 15px; font-weight: 600;
+    font-family: var(--font-body); cursor: pointer; transition: all .18s;
+  }
+  .btn-hero-primary {
+    background: var(--indigo); color: #fff; border: none;
+  }
+  .btn-hero-primary:hover { background: #4338ca; transform: translateY(-1px); }
+  .btn-hero-outline {
+    background: transparent; color: var(--text-2); border: 1px solid var(--border);
+  }
+  .btn-hero-outline:hover { background: var(--card-hover); color: var(--text-1); }
+  .hero-stats {
+    display: flex; align-items: center; gap: 40px; justify-content: center;
+    margin-top: 56px; flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: var(--font-head); font-size: 32px; font-weight: 800;
+    color: var(--text-1); letter-spacing: -1px;
+  }
+  .hero-stat-label { font-size: 13px; color: var(--text-3); margin-top: 2px; font-weight: 500; }
+  .hero-divider { width: 1px; height: 48px; background: var(--border); }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; color: var(--text-3);
+    letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-head); font-size: 36px; font-weight: 800;
+    color: var(--text-1); letter-spacing: -1px; line-height: 1.2; margin-bottom: 10px;
+  }
+  .section-sub { font-size: 15px; color: var(--text-2); line-height: 1.65; }
+  .section { padding: 72px 0; }
+
+  /* Exam cards on landing */
+  .exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 40px; }
+  .exam-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px 22px; cursor: pointer;
+    transition: all .2s; position: relative; overflow: hidden;
+  }
+  .exam-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent-color);
+  }
+  .exam-card:hover { background: var(--card-hover); transform: translateY(-2px); border-color: rgba(255,255,255,0.12); }
+  .exam-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--icon-bg); display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 14px;
+  }
+  .exam-name { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--text-1); margin-bottom: 4px; letter-spacing: -0.3px; }
+  .exam-meta { font-size: 12px; color: var(--text-3); font-weight: 500; margin-bottom: 14px; }
+  .exam-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+    background: rgba(255,255,255,0.07); color: var(--text-2); border: 1px solid var(--border);
+  }
+
+  /* Features row */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 48px; }
+  .feature-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px 24px;
+  }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--icon-bg); display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+  }
+  .feature-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--text-1); margin-bottom: 8px; }
+  .feature-desc { font-size: 13px; color: var(--text-2); line-height: 1.7; }
+
+  /* Testimonial strip */
+  .testimonial-strip { margin-top: 56px; }
+  .testimonials { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 32px; }
+  .testimonial {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px;
+  }
+  .t-quote { font-size: 14px; color: var(--text-2); line-height: 1.75; font-style: italic; margin-bottom: 16px; }
+  .t-author { display: flex; align-items: center; gap: 10px; }
+  .t-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #fff;
+  }
+  .t-name { font-size: 13px; font-weight: 600; color: var(--text-1); }
+  .t-role { font-size: 11px; color: var(--text-3); }
+  .stars { color: var(--amber); font-size: 12px; margin-bottom: 10px; }
+
+  /* CTA band */
+  .cta-band {
+    background: var(--navy-3); border: 1px solid var(--border);
+    border-radius: 20px; padding: 56px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 32px; flex-wrap: wrap; margin: 72px 0;
+  }
+  .cta-band h2 {
+    font-family: var(--font-head); font-size: 30px; font-weight: 800;
+    color: var(--text-1); letter-spacing: -0.8px; margin-bottom: 8px;
+  }
+  .cta-band p { font-size: 15px; color: var(--text-2); max-width: 440px; line-height: 1.65; }
+  .btn-cta {
+    padding: 14px 32px; background: var(--indigo); color: #fff;
+    border: none; border-radius: 10px; font-size: 15px; font-weight: 600;
+    font-family: var(--font-body); cursor: pointer; white-space: nowrap;
+  }
+
+  /* ==============================
+     SCREEN 2 — DASHBOARD
+  ============================== */
+  .dashboard-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 113px); }
+  .sidebar {
+    background: var(--navy-2); border-right: 1px solid var(--border);
+    padding: 28px 0;
+    position: sticky; top: 113px; height: calc(100vh - 113px); overflow-y: auto;
+  }
+  .sidebar-section { padding: 0 16px; margin-bottom: 32px; }
+  .sidebar-section-label {
+    font-size: 10px; font-weight: 700; color: var(--text-3);
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 0 12px; margin-bottom: 8px;
+  }
+  .sidebar-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 8px; cursor: pointer;
+    transition: all .15s; font-size: 13px; font-weight: 500; color: var(--text-2);
+  }
+  .sidebar-item:hover { background: var(--card-hover); color: var(--text-1); }
+  .sidebar-item.active { background: rgba(79,70,229,0.18); color: var(--indigo-lt); }
+  .sidebar-icon { font-size: 15px; width: 20px; text-align: center; }
+  .sidebar-badge {
+    margin-left: auto; background: var(--indigo); color: #fff;
+    font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 20px;
+  }
+  .sidebar-exam-list { padding: 0 16px; }
+  .sidebar-exam {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 8px; cursor: pointer;
+    transition: all .15s; font-size: 13px; font-weight: 500; color: var(--text-2);
+    border: 1px solid transparent;
+  }
+  .sidebar-exam:hover { background: var(--card-hover); color: var(--text-1); }
+  .sidebar-exam.active { border-color: var(--border); background: var(--card-bg); color: var(--text-1); }
+  .sidebar-exam-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .sidebar-progress { margin-left: auto; font-size: 10px; font-weight: 700; color: var(--text-3); }
+  .sidebar-user {
+    padding: 16px; border-top: 1px solid var(--border); margin-top: auto;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sidebar-username { font-size: 13px; font-weight: 600; color: var(--text-1); }
+  .sidebar-email { font-size: 11px; color: var(--text-3); }
+
+  .main-content { padding: 32px 36px; }
+  .dash-greeting { margin-bottom: 28px; }
+  .dash-greeting h1 {
+    font-family: var(--font-head); font-size: 28px; font-weight: 800;
+    color: var(--text-1); letter-spacing: -0.8px; margin-bottom: 4px;
+  }
+  .dash-greeting p { font-size: 14px; color: var(--text-2); }
+
+  /* Stats row */
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .stat-card-label { font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+  .stat-card-value { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--text-1); letter-spacing: -1px; margin-bottom: 4px; }
+  .stat-card-change { font-size: 12px; font-weight: 500; }
+  .stat-up { color: var(--green); }
+  .stat-down { color: var(--coral); }
+  .stat-neutral { color: var(--text-3); }
+
+  /* Today's plan */
+  .dash-grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; margin-bottom: 28px; }
+  .dash-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 24px;
+  }
+  .dash-card-title { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text-1); margin-bottom: 18px; }
+  .today-list { display: flex; flex-direction: column; gap: 10px; }
+  .today-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 14px; background: var(--navy-3); border-radius: 10px;
+    cursor: pointer; transition: background .15s;
+  }
+  .today-item:hover { background: var(--navy-4); }
+  .today-check {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 1.5px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+  .today-check.done { background: var(--green); border-color: var(--green); color: #fff; }
+  .today-subject-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .today-info { flex: 1; min-width: 0; }
+  .today-title { font-size: 13px; font-weight: 600; color: var(--text-1); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .today-meta { font-size: 11px; color: var(--text-3); font-weight: 500; }
+  .today-time { font-size: 11px; color: var(--text-3); font-weight: 600; white-space: nowrap; }
+
+  /* Mini progress ring */
+  .progress-ring-wrap {
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    padding: 16px 0; gap: 4px;
+  }
+  .progress-ring-num {
+    font-family: var(--font-head); font-size: 36px; font-weight: 800;
+    color: var(--text-1); letter-spacing: -1.5px; margin-bottom: 2px;
+  }
+  .progress-ring-label { font-size: 12px; color: var(--text-3); font-weight: 500; }
+
+  /* Subject progress */
+  .subj-progress-list { display: flex; flex-direction: column; gap: 14px; }
+  .subj-progress-item { }
+  .subj-progress-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+  .subj-progress-name { font-size: 13px; font-weight: 600; color: var(--text-1); display: flex; align-items: center; gap: 8px; }
+  .subj-progress-pct { font-size: 12px; font-weight: 700; color: var(--text-3); }
+  .progress-bar { height: 6px; background: var(--navy-4); border-radius: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 10px; }
+
+  /* Recent activity */
+  .activity-list { display: flex; flex-direction: column; gap: 0; }
+  .activity-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--navy-4); display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .activity-text { font-size: 13px; color: var(--text-2); line-height: 1.55; }
+  .activity-text strong { color: var(--text-1); font-weight: 600; }
+  .activity-time { font-size: 11px; color: var(--text-3); margin-top: 3px; }
+
+  /* ==============================
+     SCREEN 3 — SUBJECTS PAGE
+  ============================== */
+  .subjects-header {
+    padding: 36px 0 28px;
+    border-bottom: 1px solid var(--border); margin-bottom: 32px;
+  }
+  .subjects-header-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+  .subjects-header h1 {
+    font-family: var(--font-head); font-size: 30px; font-weight: 800;
+    color: var(--text-1); letter-spacing: -1px;
+  }
+  .subjects-header p { font-size: 14px; color: var(--text-2); margin-top: 4px; }
+  .search-bar {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--navy-3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 0 14px; flex: 1; max-width: 380px; height: 40px;
+  }
+  .search-icon { font-size: 14px; color: var(--text-3); }
+  .search-bar input {
+    background: transparent; border: none; outline: none;
+    color: var(--text-1); font-size: 13px; font-family: var(--font-body);
+    flex: 1;
+  }
+  .search-bar input::placeholder { color: var(--text-3); }
+
+  /* Filter tabs */
+  .filter-tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .filter-tab {
+    padding: 7px 16px; border-radius: 8px; border: 1px solid var(--border);
+    background: transparent; color: var(--text-2); font-size: 13px; font-weight: 500;
+    font-family: var(--font-body); cursor: pointer; transition: all .15s;
+  }
+  .filter-tab:hover { background: var(--card-hover); color: var(--text-1); }
+  .filter-tab.active { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+  .view-toggle { display: flex; gap: 4px; }
+  .view-btn {
+    width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+    background: transparent; color: var(--text-3); display: flex;
+    align-items: center; justify-content: center; cursor: pointer; font-size: 14px;
+    transition: all .15s;
+  }
+  .view-btn.active { background: var(--card-hover); color: var(--text-1); }
+
+  .subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin-bottom: 40px; }
+  .subject-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; cursor: pointer;
+    transition: all .2s;
+  }
+  .subject-card:hover { background: var(--card-hover); transform: translateY(-2px); border-color: rgba(255,255,255,0.13); }
+  .subject-card-header {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .subject-big-icon {
+    width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+  }
+  .subject-title { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--text-1); letter-spacing: -0.3px; margin-bottom: 4px; }
+  .subject-subtitle { font-size: 12px; color: var(--text-3); font-weight: 500; }
+  .subject-card-body { padding: 16px 20px; }
+  .subject-meta-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .subject-meta-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-3); font-weight: 500; }
+  .subject-chapter-preview { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+  .chapter-preview-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); }
+  .chapter-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-3); flex-shrink: 0; }
+  .subject-card-footer {
+    padding: 14px 20px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .subject-progress-mini { flex: 1; }
+  .subject-progress-mini-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); font-weight: 600; margin-bottom: 5px; }
+  .btn-sm {
+    padding: 7px 16px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    font-family: var(--font-body); cursor: pointer; border: 1px solid var(--indigo);
+    background: transparent; color: var(--indigo-lt); transition: all .15s; white-space: nowrap;
+  }
+  .btn-sm:hover { background: var(--indigo); color: #fff; }
+  .btn-sm-solid { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+  /* ==============================
+     SCREEN 4 — CHAPTER DETAIL
+  ============================== */
+  .chapter-layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px; padding: 32px 0; }
+  .chapter-breadcrumb { font-size: 12px; color: var(--text-3); margin-bottom: 20px; display: flex; align-items: center; gap: 6px; }
+  .chapter-breadcrumb span { color: var(--indigo-lt); cursor: pointer; }
+  .chapter-breadcrumb span:hover { text-decoration: underline; }
+  .chapter-header { margin-bottom: 28px; }
+  .chapter-header-top { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+  .chapter-big-icon {
+    width: 60px; height: 60px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+  }
+  .chapter-title {
+    font-family: var(--font-head); font-size: 28px; font-weight: 800;
+    color: var(--text-1); letter-spacing: -0.8px; margin-bottom: 6px;
+  }
+  .chapter-subtitle { font-size: 14px; color: var(--text-2); line-height: 1.65; }
+  .chapter-info-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .chip {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--navy-3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--text-2);
+  }
+  .chip-icon { font-size: 13px; }
+
+  /* Topic accordion */
+  .topic-section { margin-bottom: 8px; }
+  .topic-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; background: var(--navy-3); border-radius: 12px;
+    cursor: pointer; transition: background .15s;
+    border: 1px solid var(--border);
+  }
+  .topic-header:hover { background: var(--navy-4); }
+  .topic-header.open { border-radius: 12px 12px 0 0; border-bottom-color: transparent; }
+  .topic-expand { font-size: 12px; color: var(--text-3); margin-left: auto; transition: transform .2s; }
+  .topic-header.open .topic-expand { transform: rotate(180deg); }
+  .topic-number {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--navy-4); display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--text-3); flex-shrink: 0;
+  }
+  .topic-title { font-size: 14px; font-weight: 600; color: var(--text-1); flex: 1; }
+  .topic-meta-chips { display: flex; gap: 6px; flex-shrink: 0; }
+  .topic-chip { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 5px; }
+  .chip-easy { background: rgba(16,185,129,0.15); color: var(--green); }
+  .chip-medium { background: rgba(245,158,11,0.15); color: var(--amber); }
+  .chip-hard { background: rgba(244,63,94,0.15); color: var(--coral); }
+  .chip-imp { background: rgba(79,70,229,0.15); color: var(--indigo-lt); }
+
+  .topic-body {
+    background: var(--navy-3); border: 1px solid var(--border);
+    border-top: none; border-radius: 0 0 12px 12px; padding: 0 18px 14px;
+  }
+  .subtopic-list { display: flex; flex-direction: column; gap: 0; }
+  .subtopic-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer; transition: all .15s;
+  }
+  .subtopic-item:last-child { border-bottom: none; }
+  .subtopic-item:hover .subtopic-title { color: var(--indigo-lt); }
+  .subtopic-check {
+    width: 20px; height: 20px; border-radius: 5px;
+    border: 1.5px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 10px;
+  }
+  .subtopic-check.done { background: var(--green); border-color: var(--green); color: #fff; }
+  .subtopic-title { font-size: 13px; font-weight: 500; color: var(--text-2); flex: 1; transition: color .15s; }
+  .subtopic-actions { display: flex; gap: 8px; align-items: center; }
+  .subtopic-btn {
+    font-size: 11px; font-weight: 600; color: var(--text-3);
+    background: var(--navy-4); border: 1px solid var(--border);
+    border-radius: 5px; padding: 3px 10px; cursor: pointer; transition: all .15s;
+  }
+  .subtopic-btn:hover { color: var(--indigo-lt); border-color: var(--indigo); }
+
+  /* Right sidebar detail */
+  .detail-sidebar { position: sticky; top: 113px; display: flex; flex-direction: column; gap: 16px; }
+  .detail-widget {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 22px;
+  }
+  .detail-widget-title { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--text-1); margin-bottom: 14px; }
+
+  .progress-circle { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .ring-wrap { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
+  .ring-wrap svg { transform: rotate(-90deg); }
+  .ring-wrap .ring-text {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-size: 16px; font-weight: 800; color: var(--text-1);
+    transform: none;
+  }
+  .progress-info { }
+  .progress-info-title { font-size: 14px; font-weight: 600; color: var(--text-1); margin-bottom: 4px; }
+  .progress-info-sub { font-size: 12px; color: var(--text-3); }
+
+  .exam-tags-detail { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .exam-tag-detail {
+    font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 7px;
+    background: var(--navy-3); border: 1px solid var(--border); color: var(--text-2);
+  }
+  .pyq-list { display: flex; flex-direction: column; gap: 10px; }
+  .pyq-item {
+    background: var(--navy-3); border-radius: 8px; padding: 12px 14px;
+    font-size: 12px; color: var(--text-2); line-height: 1.65; cursor: pointer;
+    transition: background .15s; border: 1px solid transparent;
+  }
+  .pyq-item:hover { background: var(--navy-4); border-color: var(--border); }
+  .pyq-year {
+    font-size: 10px; font-weight: 700; color: var(--indigo-lt);
+    background: rgba(79,70,229,0.15); padding: 2px 8px; border-radius: 4px;
+    display: inline-block; margin-bottom: 6px;
+  }
+
+  /* ==============================
+     SCREEN 5 — QUIZ/TEST
+  ============================== */
+  .quiz-layout { max-width: 800px; margin: 0 auto; padding: 36px 40px; }
+  .quiz-header { margin-bottom: 32px; }
+  .quiz-progress-bar-wrap { background: var(--navy-3); border-radius: 10px; height: 8px; margin-bottom: 10px; overflow: hidden; }
+  .quiz-progress-bar-fill { height: 100%; background: var(--indigo); border-radius: 10px; width: 35%; }
+  .quiz-progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-3); font-weight: 600; }
+  .quiz-timer { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--amber); }
+  .quiz-q-num { font-size: 11px; font-weight: 700; color: var(--indigo-lt); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .quiz-question {
+    font-family: var(--font-head); font-size: 22px; font-weight: 700;
+    color: var(--text-1); letter-spacing: -0.5px; line-height: 1.45; margin-bottom: 32px;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .quiz-option {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px; background: var(--navy-3); border: 1.5px solid var(--border);
+    border-radius: 12px; cursor: pointer; transition: all .15s;
+  }
+  .quiz-option:hover { background: var(--navy-4); border-color: rgba(255,255,255,0.15); }
+  .quiz-option.selected { background: rgba(79,70,229,0.12); border-color: var(--indigo); }
+  .quiz-option.correct { background: rgba(16,185,129,0.1); border-color: var(--green); }
+  .quiz-option.wrong { background: rgba(244,63,94,0.1); border-color: var(--coral); }
+  .option-letter {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--navy-4); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--text-2); flex-shrink: 0;
+    transition: all .15s;
+  }
+  .quiz-option.selected .option-letter { background: var(--indigo); color: #fff; }
+  .option-text { font-size: 14px; font-weight: 500; color: var(--text-1); line-height: 1.5; }
+  .quiz-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .quiz-legend { display: flex; gap: 16px; }
+  .quiz-legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-3); font-weight: 500; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .btn-quiz-next {
+    padding: 12px 28px; background: var(--indigo); color: #fff;
+    border: none; border-radius: 10px; font-size: 14px; font-weight: 600;
+    font-family: var(--font-body); cursor: pointer;
+  }
+  .quiz-hint {
+    background: rgba(79,70,229,0.08); border: 1px solid rgba(79,70,229,0.2);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;
+    font-size: 13px; color: var(--indigo-lt); line-height: 1.65;
+  }
+  .quiz-hint strong { color: var(--text-1); }
+
+  /* ==============================
+     DESIGN SYSTEM PANEL
+  ============================== */
+  .ds-page { padding: 40px 0; }
+  .ds-section { margin-bottom: 48px; }
+  .ds-section-title {
+    font-family: var(--font-head); font-size: 20px; font-weight: 800;
+    color: var(--text-1); letter-spacing: -0.5px; margin-bottom: 20px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .color-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+  .color-swatch { width: 80px; }
+  .swatch-box { height: 48px; border-radius: 8px; margin-bottom: 6px; }
+  .swatch-name { font-size: 11px; font-weight: 600; color: var(--text-3); }
+  .swatch-val { font-size: 10px; color: var(--text-3); font-family: monospace; }
+  .type-samples > * { margin-bottom: 12px; }
+  .component-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+  .badge-indigo { background: rgba(79,70,229,0.18); color: var(--indigo-lt); }
+  .badge-teal { background: rgba(14,165,233,0.15); color: var(--teal-lt); }
+  .badge-amber { background: rgba(245,158,11,0.15); color: var(--amber-lt); }
+  .badge-green { background: rgba(16,185,129,0.15); color: var(--green-lt); }
+  .badge-coral { background: rgba(244,63,94,0.15); color: var(--coral-lt); }
+  .badge-purple { background: rgba(139,92,246,0.15); color: var(--purple-lt); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border); padding: 32px 0;
+    text-align: center; font-size: 12px; color: var(--text-3);
+  }
+
+  /* ======= ANNOTATION LAYER ======= */
+  .annotation {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(79,70,229,0.12); border: 1px dashed rgba(79,70,229,0.4);
+    color: var(--indigo-lt); font-size: 10px; font-weight: 700;
+    padding: 3px 8px; border-radius: 5px; letter-spacing: 0.3px;
+    text-transform: uppercase; vertical-align: middle; margin: 0 4px;
+    pointer-events: none;
+  }
+  .team-note {
+    background: rgba(245,158,11,0.07); border: 1px dashed rgba(245,158,11,0.35);
+    border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--amber);
+    margin-bottom: 14px; display: flex; align-items: flex-start; gap: 8px;
+  }
+  .team-note-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+</style>
+</head>
+<body>
+
+<!-- ▶ SCREEN SWITCHER -->
+<div class="screen-bar">
+  <span>INFO EDU</span>
+  <button class="screen-btn active" onclick="switchScreen('landing')">🏠 Landing Page</button>
+  <button class="screen-btn" onclick="switchScreen('dashboard')">📊 Dashboard</button>
+  <button class="screen-btn" onclick="switchScreen('subjects')">📚 Subjects</button>
+  <button class="screen-btn" onclick="switchScreen('chapter')">📖 Chapter Detail</button>
+  <button class="screen-btn" onclick="switchScreen('quiz')">✏️ Quiz / Test</button>
+  <button class="screen-btn" onclick="switchScreen('design')">🎨 Design System</button>
+</div>
+
+
+<!-- ================================================================
+     SCREEN 1 — LANDING PAGE
+================================================================ -->
+<div id="screen-landing" class="screen active">
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <span class="logo-dot"></span><span class="logo-dot-2"></span>
+      Info Edu
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#">Exams</a>
+      <a href="#">Subjects</a>
+      <a href="#">Test Series</a>
+      <a href="#">Current Affairs</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-ghost">Log in</button>
+      <button class="btn-primary">Start Free</button>
+    </div>
+  </nav>
+
+  <div class="page">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge"><span class="hero-badge-dot"></span> Trusted by 50,000+ Students</div>
+        <h1 class="hero-title">
+          Crack Every<br/><em>Government Exam</em><br/>with <span>Structured</span> Study
+        </h1>
+        <p class="hero-sub">
+          All subjects, all topics, fully organized — UPSC, SSC, Banking, Railways & more. Built for focused teenage learners.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-hero btn-hero-primary">Get Started Free</button>
+          <button class="btn-hero btn-hero-outline">View Demo ▶</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-num">50K+</div><div class="hero-stat-label">Active Students</div></div>
+          <div class="hero-divider"></div>
+          <div class="hero-stat"><div class="hero-stat-num">12+</div><div class="hero-stat-label">Exam Categories</div></div>
+          <div class="hero-divider"></div>
+          <div class="hero-stat"><div class="hero-stat-num">3,200+</div><div class="hero-stat-label">Topics Covered</div></div>
+          <div class="hero-divider"></div>
+          <div class="hero-stat"><div class="hero-stat-num">95%</div><div class="hero-stat-label">Completion Rate</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAM CATEGORIES -->
+    <section class="section">
+      <div class="container">
+        <div class="team-note"><span class="team-note-icon">⚡</span><div><strong>Team Note:</strong> Exam cards — each card links to its syllabus page. Add real exam logos/icons in final build.</div></div>
+        <div class="section-label">Exam Categories</div>
+        <div class="section-title">Prepare for Any Government Exam</div>
+        <div class="section-sub">Choose your target exam and get a structured, topic-wise study plan automatically.</div>
+        <div class="exam-grid">
+          <!-- UPSC -->
+          <div class="exam-card" style="--accent-color: #4F46E5; --icon-bg: rgba(79,70,229,0.15);">
+            <div class="exam-icon">🏛️</div>
+            <div class="exam-name">UPSC CSE</div>
+            <div class="exam-meta">Union Public Service Commission</div>
+            <div class="exam-tags">
+              <span class="tag">Prelims</span><span class="tag">Mains</span><span class="tag">Interview</span>
+            </div>
+          </div>
+          <!-- SSC -->
+          <div class="exam-card" style="--accent-color: #0EA5E9; --icon-bg: rgba(14,165,233,0.15);">
+            <div class="exam-icon">📋</div>
+            <div class="exam-name">SSC CGL</div>
+            <div class="exam-meta">Staff Selection Commission</div>
+            <div class="exam-tags">
+              <span class="tag">Tier 1</span><span class="tag">Tier 2</span><span class="tag">Tier 3</span>
+            </div>
+          </div>
+          <!-- Banking -->
+          <div class="exam-card" style="--accent-color: #10B981; --icon-bg: rgba(16,185,129,0.15);">
+            <div class="exam-icon">🏦</div>
+            <div class="exam-name">IBPS PO/Clerk</div>
+            <div class="exam-meta">Institute of Banking Personnel</div>
+            <div class="exam-tags">
+              <span class="tag">Prelims</span><span class="tag">Mains</span>
+            </div>
+          </div>
+          <!-- Railways -->
+          <div class="exam-card" style="--accent-color: #F59E0B; --icon-bg: rgba(245,158,11,0.15);">
+            <div class="exam-icon">🚂</div>
+            <div class="exam-name">RRB NTPC</div>
+            <div class="exam-meta">Railway Recruitment Board</div>
+            <div class="exam-tags">
+              <span class="tag">CBT 1</span><span class="tag">CBT 2</span>
+            </div>
+          </div>
+          <!-- State PSC -->
+          <div class="exam-card" style="--accent-color: #8B5CF6; --icon-bg: rgba(139,92,246,0.15);">
+            <div class="exam-icon">🗺️</div>
+            <div class="exam-name">State PSC</div>
+            <div class="exam-meta">All State Commissions</div>
+            <div class="exam-tags">
+              <span class="tag">TNPSC</span><span class="tag">MPSC</span><span class="tag">+15</span>
+            </div>
+          </div>
+          <!-- Defence -->
+          <div class="exam-card" style="--accent-color: #F43F5E; --icon-bg: rgba(244,63,94,0.15);">
+            <div class="exam-icon">⚔️</div>
+            <div class="exam-name">Defence</div>
+            <div class="exam-meta">NDA / CDS / CAPF</div>
+            <div class="exam-tags">
+              <span class="tag">NDA</span><span class="tag">CDS</span><span class="tag">CAPF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-label">Why Info Edu</div>
+        <div class="section-title">Everything You Need to Succeed</div>
+        <div class="features-grid">
+          <div class="feature-card" style="--icon-bg: rgba(79,70,229,0.12)">
+            <div class="feature-icon" style="background: rgba(79,70,229,0.12)">📑</div>
+            <div class="feature-title">Subject-wise Organization</div>
+            <div class="feature-desc">Every topic neatly organized by subject and heading. No scattered notes — just a clear, structured path from start to finish.</div>
+          </div>
+          <div class="feature-card" style="--icon-bg: rgba(14,165,233,0.12)">
+            <div class="feature-icon" style="background: rgba(14,165,233,0.12)">📊</div>
+            <div class="feature-title">Progress Tracking</div>
+            <div class="feature-desc">Know exactly what you've covered and what's left. Visual dashboards keep you on track across all subjects.</div>
+          </div>
+          <div class="feature-card" style="--icon-bg: rgba(16,185,129,0.12)">
+            <div class="feature-icon" style="background: rgba(16,185,129,0.12)">✏️</div>
+            <div class="feature-title">Chapter-wise Tests</div>
+            <div class="feature-desc">Verify your understanding with auto-graded MCQs after every chapter. PYQs included with detailed explanations.</div>
+          </div>
+          <div class="feature-card" style="--icon-bg: rgba(245,158,11,0.12)">
+            <div class="feature-icon" style="background: rgba(245,158,11,0.12)">📰</div>
+            <div class="feature-title">Current Affairs Daily</div>
+            <div class="feature-desc">Stay updated with curated daily current affairs, tagged to relevant exam topics automatically.</div>
+          </div>
+          <div class="feature-card" style="--icon-bg: rgba(139,92,246,0.12)">
+            <div class="feature-icon" style="background: rgba(139,92,246,0.12)">📅</div>
+            <div class="feature-title">Smart Study Planner</div>
+            <div class="feature-desc">Enter your exam date and let Info Edu auto-generate a day-wise study schedule based on syllabus weight.</div>
+          </div>
+          <div class="feature-card" style="--icon-bg: rgba(244,63,94,0.12)">
+            <div class="feature-icon" style="background: rgba(244,63,94,0.12)">🏆</div>
+            <div class="feature-title">Mock Test Series</div>
+            <div class="feature-desc">Full-length timed mock tests simulating real exam conditions — with detailed performance analytics after each attempt.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-label">Student Stories</div>
+        <div class="section-title">What Our Students Say</div>
+        <div class="testimonials">
+          <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <div class="t-quote">"The subject-wise breakdown made my UPSC prep so much clearer. I always knew what to study next. Cleared Prelims in first attempt!"</div>
+            <div class="t-author">
+              <div class="t-avatar" style="background: linear-gradient(135deg,#4F46E5,#818CF8)">AK</div>
+              <div><div class="t-name">Arjun Kumar</div><div class="t-role">UPSC Prelims 2024 Cleared</div></div>
+            </div>
+          </div>
+          <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <div class="t-quote">"Finally a platform that organizes everything heading-wise. The SSC CGL section is incredibly detailed. My GK score jumped by 40 marks!"</div>
+            <div class="t-author">
+              <div class="t-avatar" style="background: linear-gradient(135deg,#10B981,#6EE7B7)">PR</div>
+              <div><div class="t-name">Priya Reddy</div><div class="t-role">SSC CGL Tier 2 Qualified</div></div>
+            </div>
+          </div>
+          <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <div class="t-quote">"Used Info Edu for my TNPSC Group 2 prep. The Tamil Nadu specific content is super helpful. Really well organized. Highly recommended!"</div>
+            <div class="t-author">
+              <div class="t-avatar" style="background: linear-gradient(135deg,#F59E0B,#FDE68A)">KS</div>
+              <div><div class="t-name">Karthik S</div><div class="t-role">TNPSC Group 2 Selected</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>Start Preparing Today — It's Free</h2>
+          <p>Join thousands of students who are studying smarter. No credit card needed. Full access to all subjects on signup.</p>
+        </div>
+        <button class="btn-cta">Create Free Account →</button>
+      </div>
+    </div>
+
+    <footer><p>© 2025 Info Edu · All rights reserved · Made with ♥ for Indian students</p></footer>
+  </div>
+</div><!-- /landing -->
+
+
+<!-- ================================================================
+     SCREEN 2 — DASHBOARD
+================================================================ -->
+<div id="screen-dashboard" class="screen">
+  <nav class="navbar">
+    <div class="logo"><span class="logo-dot"></span><span class="logo-dot-2"></span>Info Edu</div>
+    <div class="nav-links">
+      <a href="#">Dashboard</a>
+      <a href="#">My Exams</a>
+      <a href="#">Subjects</a>
+      <a href="#">Test Series</a>
+    </div>
+    <div class="nav-right">
+      <div class="notif-btn">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+      <div class="avatar">RK</div>
+    </div>
+  </nav>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Navigation</div>
+        <div class="sidebar-item active"><span class="sidebar-icon">🏠</span> Overview</div>
+        <div class="sidebar-item"><span class="sidebar-icon">📅</span> Today's Plan <span class="sidebar-badge">5</span></div>
+        <div class="sidebar-item"><span class="sidebar-icon">📊</span> Progress</div>
+        <div class="sidebar-item"><span class="sidebar-icon">✏️</span> Practice Tests</div>
+        <div class="sidebar-item"><span class="sidebar-icon">📰</span> Current Affairs</div>
+        <div class="sidebar-item"><span class="sidebar-icon">📌</span> Bookmarks</div>
+        <div class="sidebar-item"><span class="sidebar-icon">⏱️</span> Mock Tests</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">My Exams</div>
+        <div class="sidebar-exam-list">
+          <div class="sidebar-exam active" style="--dot-color:#4F46E5">
+            <div class="sidebar-exam-dot" style="background:#4F46E5"></div>
+            UPSC CSE
+            <span class="sidebar-progress">42%</span>
+          </div>
+          <div class="sidebar-exam">
+            <div class="sidebar-exam-dot" style="background:#0EA5E9"></div>
+            SSC CGL
+            <span class="sidebar-progress">68%</span>
+          </div>
+          <div class="sidebar-exam">
+            <div class="sidebar-exam-dot" style="background:#F59E0B"></div>
+            TNPSC Group 2
+            <span class="sidebar-progress">25%</span>
+          </div>
+        </div>
+      </div>
+      <div style="padding: 12px 16px; border-top: 1px solid var(--border); margin-top: 8px;">
+        <div class="sidebar-item"><span class="sidebar-icon">⚙️</span> Settings</div>
+        <div class="sidebar-item"><span class="sidebar-icon">🚪</span> Log out</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+      <div class="team-note"><span class="team-note-icon">⚡</span><div><strong>Team Note:</strong> Dashboard — stats from user's actual progress. Stats row: connect to backend. Today's plan: dynamic based on study schedule.</div></div>
+
+      <div class="dash-greeting">
+        <h1>Good morning, Rahul 👋</h1>
+        <p>You have 5 topics scheduled today. Keep up the momentum!</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card-label">Topics Done</div>
+          <div class="stat-card-value">142</div>
+          <div class="stat-card-change stat-up">↑ 8 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Test Score</div>
+          <div class="stat-card-value">74%</div>
+          <div class="stat-card-change stat-up">↑ 6% from last</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Study Hours</div>
+          <div class="stat-card-value">4.2h</div>
+          <div class="stat-card-change stat-neutral">Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Day Streak</div>
+          <div class="stat-card-value">18🔥</div>
+          <div class="stat-card-change stat-up">Personal best!</div>
+        </div>
+      </div>
+
+      <!-- Main Grid -->
+      <div class="dash-grid">
+        <!-- Today's Plan -->
+        <div class="dash-card">
+          <div class="dash-card-title">📅 Today's Study Plan <annotation class="annotation">Dynamic</annotation></div>
+          <div class="today-list">
+            <div class="today-item">
+              <div class="today-check done">✓</div>
+              <div class="today-subject-dot" style="background:#4F46E5"></div>
+              <div class="today-info">
+                <div class="today-title">Indian Polity — Fundamental Rights</div>
+                <div class="today-meta">UPSC CSE · Chapter 4</div>
+              </div>
+              <div class="today-time">Done</div>
+            </div>
+            <div class="today-item">
+              <div class="today-check done">✓</div>
+              <div class="today-subject-dot" style="background:#4F46E5"></div>
+              <div class="today-info">
+                <div class="today-title">Modern History — Non-Cooperation Movement</div>
+                <div class="today-meta">UPSC CSE · Chapter 12</div>
+              </div>
+              <div class="today-time">Done</div>
+            </div>
+            <div class="today-item" style="border: 1px solid rgba(79,70,229,0.3); background: rgba(79,70,229,0.06);">
+              <div class="today-check"></div>
+              <div class="today-subject-dot" style="background:#0EA5E9"></div>
+              <div class="today-info">
+                <div class="today-title">Quantitative Aptitude — Time & Work</div>
+                <div class="today-meta">SSC CGL · Chapter 7 · In Progress</div>
+              </div>
+              <div class="today-time" style="color: var(--indigo-lt)">Now →</div>
+            </div>
+            <div class="today-item">
+              <div class="today-check"></div>
+              <div class="today-subject-dot" style="background:#10B981"></div>
+              <div class="today-info">
+                <div class="today-title">Indian Economy — GDP Concepts</div>
+                <div class="today-meta">UPSC CSE · Chapter 2</div>
+              </div>
+              <div class="today-time">3:00 PM</div>
+            </div>
+            <div class="today-item">
+              <div class="today-check"></div>
+              <div class="today-subject-dot" style="background:#F59E0B"></div>
+              <div class="today-info">
+                <div class="today-title">Current Affairs — Daily Digest</div>
+                <div class="today-meta">All Exams · Today's edition</div>
+              </div>
+              <div class="today-time">6:00 PM</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <!-- Overall progress -->
+          <div class="dash-card">
+            <div class="dash-card-title">Overall Progress</div>
+            <div class="progress-ring-wrap">
+              <svg width="88" height="88" viewBox="0 0 88 88">
+                <circle cx="44" cy="44" r="36" fill="none" stroke="var(--navy-4)" stroke-width="7"/>
+                <circle cx="44" cy="44" r="36" fill="none" stroke="var(--indigo)" stroke-width="7"
+                  stroke-dasharray="226" stroke-dashoffset="131" stroke-linecap="round"
+                  style="transform: rotate(-90deg); transform-origin: 44px 44px"/>
+              </svg>
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
+                <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--text-1)">42%</div>
+                <div style="font-size:10px;color:var(--text-3)">Complete</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity -->
+          <div class="dash-card">
+            <div class="dash-card-title">Recent Activity</div>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-icon">✅</div>
+                <div>
+                  <div class="activity-text">Completed <strong>Fundamental Rights</strong> chapter</div>
+                  <div class="activity-time">2 hours ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">🏆</div>
+                <div>
+                  <div class="activity-text">Scored <strong>82%</strong> in Polity Mini-Test</div>
+                  <div class="activity-time">Yesterday</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">📖</div>
+                <div>
+                  <div class="activity-text">Started <strong>Modern History</strong> chapter 12</div>
+                  <div class="activity-time">Yesterday</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject Progress -->
+      <div class="dash-card" style="margin-bottom:20px">
+        <div class="dash-card-title">Subject-wise Progress <annotation class="annotation">UPSC CSE</annotation></div>
+        <div class="subj-progress-list">
+          <div class="subj-progress-item">
+            <div class="subj-progress-head">
+              <div class="subj-progress-name"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#4F46E5"></span> Indian Polity</div>
+              <div class="subj-progress-pct">65%</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:65%;background:#4F46E5"></div></div>
+          </div>
+          <div class="subj-progress-item">
+            <div class="subj-progress-head">
+              <div class="subj-progress-name"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#10B981"></span> Indian History</div>
+              <div class="subj-progress-pct">48%</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:48%;background:#10B981"></div></div>
+          </div>
+          <div class="subj-progress-item">
+            <div class="subj-progress-head">
+              <div class="subj-progress-name"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#0EA5E9"></span> Indian Geography</div>
+              <div class="subj-progress-pct">30%</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:30%;background:#0EA5E9"></div></div>
+          </div>
+          <div class="subj-progress-item">
+            <div class="subj-progress-head">
+              <div class="subj-progress-name"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#F59E0B"></span> Indian Economy</div>
+              <div class="subj-progress-pct">22%</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:22%;background:#F59E0B"></div></div>
+          </div>
+          <div class="subj-progress-item">
+            <div class="subj-progress-head">
+              <div class="subj-progress-name"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#8B5CF6"></span> Environment & Ecology</div>
+              <div class="subj-progress-pct">15%</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:15%;background:#8B5CF6"></div></div>
+          </div>
+          <div class="subj-progress-item">
+            <div class="subj-progress-head">
+              <div class="subj-progress-name"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#F43F5E"></span> Science & Technology</div>
+              <div class="subj-progress-pct">8%</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:8%;background:#F43F5E"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div><!-- /dashboard -->
+
+
+<!-- ================================================================
+     SCREEN 3 — SUBJECTS PAGE
+================================================================ -->
+<div id="screen-subjects" class="screen">
+  <nav class="navbar">
+    <div class="logo"><span class="logo-dot"></span><span class="logo-dot-2"></span>Info Edu</div>
+    <div class="nav-links">
+      <a href="#">Dashboard</a>
+      <a href="#" class="active">Subjects</a>
+      <a href="#">Test Series</a>
+      <a href="#">Current Affairs</a>
+    </div>
+    <div class="nav-right">
+      <div class="avatar">RK</div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="subjects-header">
+      <div class="team-note"><span class="team-note-icon">⚡</span><div><strong>Team Note:</strong> Subjects page — filters are driven by selected exam. Grid cards link to chapter detail view. Search is client-side filtered.</div></div>
+      <div class="subjects-header-top">
+        <div>
+          <h1>Subjects <span class="annotation" id="subjectsExamLabel">UPSC CSE</span></h1>
+          <p id="subjectsSummary">Loading subjects...</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input id="subjectSearch" type="text" placeholder="Search subjects, topics..."/>
+          </div>
+          <div class="view-toggle">
+            <div class="view-btn active">⊞</div>
+            <div class="view-btn">☰</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-status="">All</button>
+          <button class="filter-tab" data-status="not_started">Not Started</button>
+          <button class="filter-tab" data-status="in_progress">In Progress</button>
+          <button class="filter-tab" data-status="completed">Completed</button>
+          <button class="filter-tab" data-status="bookmarked">Bookmarked</button>
+        </div>
+        <select id="examFilter" style="background:var(--navy-3);border:1px solid var(--border);color:var(--text-2);padding:7px 14px;border-radius:8px;font-family:var(--font-body);font-size:13px;outline:none">
+          <option value="UPSC">Exam: UPSC CSE</option>
+          <option value="SSC">Exam: SSC CGL</option>
+          <option value="TNPSC">Exam: TNPSC Group 2</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="subjectsGrid" class="subjects-grid">
+      <!-- Subject 1 -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-big-icon" style="background:rgba(79,70,229,0.15)">🏛️</div>
+          <div>
+            <div class="subject-title">Indian Polity</div>
+            <div class="subject-subtitle">24 chapters · 312 topics</div>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="subject-meta-row">
+            <div class="subject-meta-item">⚖️ <span>High Priority</span></div>
+            <div class="subject-meta-item">📌 <span>UPSC CSE, SSC, TNPSC</span></div>
+          </div>
+          <div class="subject-chapter-preview">
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Constitution — History & Features</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Fundamental Rights & Duties</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Parliament & State Legislature</div>
+          </div>
+        </div>
+        <div class="subject-card-footer">
+          <div class="subject-progress-mini">
+            <div class="subject-progress-mini-label"><span>Progress</span><span>65%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:65%;background:#4F46E5"></div></div>
+          </div>
+          <button class="btn-sm btn-sm-solid">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Subject 2 -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-big-icon" style="background:rgba(16,185,129,0.15)">📜</div>
+          <div>
+            <div class="subject-title">Indian History</div>
+            <div class="subject-subtitle">38 chapters · 520 topics</div>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="subject-meta-row">
+            <div class="subject-meta-item">⚖️ <span>High Priority</span></div>
+            <div class="subject-meta-item">📌 <span>UPSC CSE, TNPSC, RRB</span></div>
+          </div>
+          <div class="subject-chapter-preview">
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Ancient India — Indus Valley</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Medieval India — Delhi Sultanate</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Modern India — British Period</div>
+          </div>
+        </div>
+        <div class="subject-card-footer">
+          <div class="subject-progress-mini">
+            <div class="subject-progress-mini-label"><span>Progress</span><span>48%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:48%;background:#10B981"></div></div>
+          </div>
+          <button class="btn-sm">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Subject 3 -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-big-icon" style="background:rgba(14,165,233,0.15)">🗺️</div>
+          <div>
+            <div class="subject-title">Indian Geography</div>
+            <div class="subject-subtitle">28 chapters · 380 topics</div>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="subject-meta-row">
+            <div class="subject-meta-item">⚖️ <span>Medium Priority</span></div>
+            <div class="subject-meta-item">📌 <span>UPSC, RRB, SSC</span></div>
+          </div>
+          <div class="subject-chapter-preview">
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Physical Features of India</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Rivers, Dams & Water Bodies</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Climate, Rainfall & Seasons</div>
+          </div>
+        </div>
+        <div class="subject-card-footer">
+          <div class="subject-progress-mini">
+            <div class="subject-progress-mini-label"><span>Progress</span><span>30%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:30%;background:#0EA5E9"></div></div>
+          </div>
+          <button class="btn-sm">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Subject 4 -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-big-icon" style="background:rgba(245,158,11,0.15)">💰</div>
+          <div>
+            <div class="subject-title">Indian Economy</div>
+            <div class="subject-subtitle">22 chapters · 290 topics</div>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="subject-meta-row">
+            <div class="subject-meta-item">⚖️ <span>High Priority</span></div>
+            <div class="subject-meta-item">📌 <span>UPSC CSE, Banking, SSC</span></div>
+          </div>
+          <div class="subject-chapter-preview">
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>National Income & GDP</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Five Year Plans & NITI Aayog</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Banking & Financial System</div>
+          </div>
+        </div>
+        <div class="subject-card-footer">
+          <div class="subject-progress-mini">
+            <div class="subject-progress-mini-label"><span>Progress</span><span>22%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:22%;background:#F59E0B"></div></div>
+          </div>
+          <button class="btn-sm">Start →</button>
+        </div>
+      </div>
+
+      <!-- Subject 5 -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-big-icon" style="background:rgba(139,92,246,0.15)">🌿</div>
+          <div>
+            <div class="subject-title">Environment & Ecology</div>
+            <div class="subject-subtitle">16 chapters · 220 topics</div>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="subject-meta-row">
+            <div class="subject-meta-item">⚖️ <span>Medium Priority</span></div>
+            <div class="subject-meta-item">📌 <span>UPSC CSE, State PSC</span></div>
+          </div>
+          <div class="subject-chapter-preview">
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Biodiversity & Conservation</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Environmental Laws & Acts</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Climate Change & Summits</div>
+          </div>
+        </div>
+        <div class="subject-card-footer">
+          <div class="subject-progress-mini">
+            <div class="subject-progress-mini-label"><span>Progress</span><span>15%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:15%;background:#8B5CF6"></div></div>
+          </div>
+          <button class="btn-sm">Start →</button>
+        </div>
+      </div>
+
+      <!-- Subject 6 -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-big-icon" style="background:rgba(244,63,94,0.15)">🔬</div>
+          <div>
+            <div class="subject-title">Science & Technology</div>
+            <div class="subject-subtitle">18 chapters · 240 topics</div>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="subject-meta-row">
+            <div class="subject-meta-item">⚖️ <span>Medium Priority</span></div>
+            <div class="subject-meta-item">📌 <span>UPSC CSE, SSC, RRB</span></div>
+          </div>
+          <div class="subject-chapter-preview">
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Space Technology — ISRO</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Defence & Nuclear Programs</div>
+            <div class="chapter-preview-item"><span class="chapter-dot"></span>Biotechnology & Health</div>
+          </div>
+        </div>
+        <div class="subject-card-footer">
+          <div class="subject-progress-mini">
+            <div class="subject-progress-mini-label"><span>Progress</span><span>8%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:8%;background:#F43F5E"></div></div>
+          </div>
+          <button class="btn-sm">Start →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /subjects -->
+
+
+<!-- ================================================================
+     SCREEN 4 — CHAPTER DETAIL
+================================================================ -->
+<div id="screen-chapter" class="screen">
+  <nav class="navbar">
+    <div class="logo"><span class="logo-dot"></span><span class="logo-dot-2"></span>Info Edu</div>
+    <div class="nav-links">
+      <a href="#">Dashboard</a><a href="#" class="active">Subjects</a><a href="#">Test Series</a>
+    </div>
+    <div class="nav-right"><div class="avatar">RK</div></div>
+  </nav>
+
+  <div class="container">
+    <div class="chapter-layout">
+      <!-- Main -->
+      <div>
+        <div class="team-note"><span class="team-note-icon">⚡</span><div><strong>Team Note:</strong> Chapter detail — topics are accordion. Subtopics link to content page. "Mark done" updates progress on backend. PYQs fetched from DB by topic ID.</div></div>
+
+        <div id="chapterBreadcrumb" class="chapter-breadcrumb">
+          <span>Subjects</span> / <span>Indian Polity</span> / <span>Chapter 4</span>
+        </div>
+
+        <div class="chapter-header">
+          <div class="chapter-header-top">
+            <div id="chapterIcon" class="chapter-big-icon" style="background:rgba(79,70,229,0.15)">⚖️</div>
+            <div>
+              <div id="chapterTitle" class="chapter-title">Fundamental Rights</div>
+              <div id="chapterSubtitle" class="chapter-subtitle">A comprehensive look at Articles 12–35 of the Indian Constitution — rights guaranteed to every citizen, their scope, limitations, and landmark judgements.</div>
+            </div>
+          </div>
+          <div id="chapterInfoChips" class="chapter-info-chips">
+            <div class="chip"><span class="chip-icon">📄</span> Articles 12–35</div>
+            <div class="chip"><span class="chip-icon">🏛️</span> Part III</div>
+            <div class="chip"><span class="chip-icon">⭐</span> High Weightage</div>
+            <div class="chip"><span class="chip-icon">📌</span> UPSC, SSC, TNPSC</div>
+            <div class="chip"><span class="chip-icon">⏱️</span> ~6 hrs reading</div>
+            <div class="chip"><span class="chip-icon">✅</span> 65% complete</div>
+          </div>
+        </div>
+
+        <div id="chapterPicker" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px"></div>
+
+        <!-- Topics list (accordion) -->
+        <div id="chapterTopicsList" style="display:flex;flex-direction:column;gap:8px">
+          <!-- Topic 1 — open -->
+          <div class="topic-section">
+            <div class="topic-header open">
+              <div class="topic-number">01</div>
+              <div class="topic-title">Introduction to Fundamental Rights</div>
+              <div class="topic-meta-chips">
+                <span class="topic-chip chip-easy">Easy</span>
+                <span class="topic-chip chip-imp">Important</span>
+              </div>
+              <div class="topic-expand">▼</div>
+            </div>
+            <div class="topic-body">
+              <div class="subtopic-list">
+                <div class="subtopic-item">
+                  <div class="subtopic-check done">✓</div>
+                  <div class="subtopic-title">What are Fundamental Rights? — Definition and origin</div>
+                  <div class="subtopic-actions">
+                    <div class="subtopic-btn">Notes</div>
+                    <div class="subtopic-btn">PYQ</div>
+                  </div>
+                </div>
+                <div class="subtopic-item">
+                  <div class="subtopic-check done">✓</div>
+                  <div class="subtopic-title">Features of Fundamental Rights — Justiciability, suspension</div>
+                  <div class="subtopic-actions">
+                    <div class="subtopic-btn">Notes</div>
+                    <div class="subtopic-btn">PYQ</div>
+                  </div>
+                </div>
+                <div class="subtopic-item">
+                  <div class="subtopic-check"></div>
+                  <div class="subtopic-title">Difference: DPSP vs Fundamental Rights</div>
+                  <div class="subtopic-actions">
+                    <div class="subtopic-btn">Notes</div>
+                    <div class="subtopic-btn" style="color:var(--amber);border-color:var(--amber)">2 PYQ</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topic 2 -->
+          <div class="topic-section">
+            <div class="topic-header">
+              <div class="topic-number">02</div>
+              <div class="topic-title">Right to Equality (Art. 14–18)</div>
+              <div class="topic-meta-chips">
+                <span class="topic-chip chip-medium">Medium</span>
+                <span class="topic-chip chip-imp">Important</span>
+              </div>
+              <div class="topic-expand">▼</div>
+            </div>
+          </div>
+
+          <!-- Topic 3 -->
+          <div class="topic-section">
+            <div class="topic-header">
+              <div class="topic-number">03</div>
+              <div class="topic-title">Right to Freedom (Art. 19–22)</div>
+              <div class="topic-meta-chips">
+                <span class="topic-chip chip-hard">Hard</span>
+                <span class="topic-chip chip-imp">Important</span>
+              </div>
+              <div class="topic-expand">▼</div>
+            </div>
+          </div>
+
+          <!-- Topic 4 -->
+          <div class="topic-section">
+            <div class="topic-header">
+              <div class="topic-number">04</div>
+              <div class="topic-title">Right Against Exploitation (Art. 23–24)</div>
+              <div class="topic-meta-chips">
+                <span class="topic-chip chip-easy">Easy</span>
+              </div>
+              <div class="topic-expand">▼</div>
+            </div>
+          </div>
+
+          <!-- Topic 5 -->
+          <div class="topic-section">
+            <div class="topic-header">
+              <div class="topic-number">05</div>
+              <div class="topic-title">Right to Freedom of Religion (Art. 25–28)</div>
+              <div class="topic-meta-chips">
+                <span class="topic-chip chip-medium">Medium</span>
+              </div>
+              <div class="topic-expand">▼</div>
+            </div>
+          </div>
+
+          <!-- Topic 6 -->
+          <div class="topic-section">
+            <div class="topic-header">
+              <div class="topic-number">06</div>
+              <div class="topic-title">Cultural & Educational Rights (Art. 29–30)</div>
+              <div class="topic-meta-chips">
+                <span class="topic-chip chip-easy">Easy</span>
+              </div>
+              <div class="topic-expand">▼</div>
+            </div>
+          </div>
+
+          <!-- Topic 7 -->
+          <div class="topic-section">
+            <div class="topic-header">
+              <div class="topic-number">07</div>
+              <div class="topic-title">Right to Constitutional Remedies (Art. 32–35) — Writs</div>
+              <div class="topic-meta-chips">
+                <span class="topic-chip chip-hard">Hard</span>
+                <span class="topic-chip chip-imp">Important</span>
+              </div>
+              <div class="topic-expand">▼</div>
+            </div>
+          </div>
+
+          <!-- Topic 8 -->
+          <div class="topic-section">
+            <div class="topic-header">
+              <div class="topic-number">08</div>
+              <div class="topic-title">Landmark Supreme Court Cases on Fundamental Rights</div>
+              <div class="topic-meta-chips">
+                <span class="topic-chip chip-hard">Hard</span>
+                <span class="topic-chip chip-imp">Important</span>
+              </div>
+              <div class="topic-expand">▼</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div style="display:flex;justify-content:space-between;margin-top:28px;gap:12px">
+          <button class="btn-sm" style="padding:10px 20px">← Previous: Ch.3 Citizenship</button>
+          <button class="btn-sm btn-sm-solid" style="padding:10px 20px">Take Chapter Test ✏️</button>
+          <button class="btn-sm" style="padding:10px 20px">Next: Ch.5 DPSPs →</button>
+        </div>
+      </div>
+
+      <!-- Right sidebar -->
+      <div class="detail-sidebar">
+        <!-- Progress -->
+        <div class="detail-widget">
+          <div class="detail-widget-title">Chapter Progress</div>
+          <div class="progress-circle">
+            <div class="ring-wrap">
+              <svg width="72" height="72" viewBox="0 0 72 72">
+                <circle cx="36" cy="36" r="28" fill="none" stroke="var(--navy-4)" stroke-width="6"/>
+                <circle cx="36" cy="36" r="28" fill="none" stroke="#4F46E5" stroke-width="6"
+                  stroke-dasharray="176" stroke-dashoffset="62" stroke-linecap="round"
+                  style="transform:rotate(-90deg);transform-origin:36px 36px"/>
+              </svg>
+              <div id="chapterRingText" class="ring-text">65%</div>
+            </div>
+            <div id="chapterProgressInfo" class="progress-info">
+              <div class="progress-info-title">In Progress</div>
+              <div class="progress-info-sub">5 of 8 topics done</div>
+              <div style="margin-top:8px"><button class="btn-sm btn-sm-solid" style="font-size:11px;padding:5px 12px">Resume →</button></div>
+            </div>
+          </div>
+          <div id="chapterProgressMeta" style="border-top:1px solid var(--border);padding-top:12px;margin-top:4px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:6px"><span>Topics</span><span>5/8</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:6px"><span>Notes read</span><span>12/18</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3)"><span>PYQs practiced</span><span>8/24</span></div>
+          </div>
+        </div>
+
+        <!-- Exam relevance -->
+        <div class="detail-widget">
+          <div class="detail-widget-title">Exam Relevance</div>
+          <div id="chapterExamTags" class="exam-tags-detail">
+            <div class="exam-tag-detail" style="color:var(--indigo-lt);border-color:rgba(79,70,229,0.3)">UPSC CSE</div>
+            <div class="exam-tag-detail">SSC CGL</div>
+            <div class="exam-tag-detail">TNPSC Group 1</div>
+            <div class="exam-tag-detail">TNPSC Group 2</div>
+            <div class="exam-tag-detail">State PSC</div>
+          </div>
+          <div style="background:rgba(79,70,229,0.08);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--indigo-lt);line-height:1.65">
+            ⭐ <strong style="color:var(--text-1)">High weightage</strong> — Avg. 8–12 questions per UPSC Prelims from this chapter alone.
+          </div>
+        </div>
+
+        <!-- PYQs -->
+        <div class="detail-widget">
+          <div class="detail-widget-title">Previous Year Questions</div>
+          <div id="chapterPyqList" class="pyq-list">
+            <div class="pyq-item">
+              <div class="pyq-year">UPSC 2023</div>
+              Which writ is used to challenge the detention of a person before a court?
+            </div>
+            <div class="pyq-item">
+              <div class="pyq-year">SSC 2022</div>
+              Article 21A relates to which Fundamental Right?
+            </div>
+            <div class="pyq-item">
+              <div class="pyq-year">TNPSC 2023</div>
+              Which article abolishes untouchability in India?
+            </div>
+          </div>
+          <button class="btn-sm" style="width:100%;margin-top:12px;text-align:center;padding:9px">View All 24 PYQs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /chapter -->
+
+
+<!-- ================================================================
+     SCREEN 5 — QUIZ / TEST
+================================================================ -->
+<div id="screen-quiz" class="screen">
+  <nav class="navbar">
+    <div class="logo"><span class="logo-dot"></span><span class="logo-dot-2"></span>Info Edu</div>
+    <div class="nav-links"><a href="#">Exit Test</a></div>
+    <div class="nav-right">
+      <div style="font-size:13px;color:var(--text-2);font-weight:500">Fundamental Rights · Chapter Test</div>
+      <div class="quiz-timer">⏱️ 28:44</div>
+    </div>
+  </nav>
+
+  <div class="quiz-layout">
+    <div class="team-note"><span class="team-note-icon">⚡</span><div><strong>Team Note:</strong> Quiz screen — questions fetched by chapter ID + exam type. Timer is countdown. Answer selection stores locally, submits on "Next". Results page after last Q.</div></div>
+
+    <!-- Progress -->
+    <div class="quiz-header">
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar-fill"></div>
+      </div>
+      <div class="quiz-progress-meta">
+        <span>Question 7 of 20</span>
+        <span style="display:flex;gap:16px">
+          <span style="color:var(--green)">✓ 5 Correct</span>
+          <span style="color:var(--coral)">✗ 1 Wrong</span>
+          <span style="color:var(--text-3)">— 13 Left</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Question -->
+    <div class="quiz-q-num">Question 7 · Indian Polity · Fundamental Rights</div>
+    <div class="quiz-question">
+      Under Article 32 of the Indian Constitution, which one of the following writs can be issued to an inferior court or tribunal directing it to stop proceedings in a matter?
+    </div>
+
+    <!-- Hint -->
+    <div class="quiz-hint">
+      💡 <strong>Hint:</strong> Think about which writ literally means "to be more fully informed" — it's used to bring the records of a lower court to a superior court for review.
+    </div>
+
+    <!-- Options -->
+    <div class="quiz-options">
+      <div class="quiz-option">
+        <div class="option-letter">A</div>
+        <div class="option-text">Habeas Corpus — to produce the body of a person detained</div>
+      </div>
+      <div class="quiz-option">
+        <div class="option-letter">B</div>
+        <div class="option-text">Mandamus — commanding a public authority to perform its duty</div>
+      </div>
+      <div class="quiz-option selected">
+        <div class="option-letter">C</div>
+        <div class="option-text">Prohibition — preventing a lower court from exceeding its jurisdiction</div>
+      </div>
+      <div class="quiz-option">
+        <div class="option-letter">D</div>
+        <div class="option-text">Certiorari — quashing the order of a lower court after examining its records</div>
+      </div>
+    </div>
+
+    <div class="quiz-footer">
+      <div class="quiz-legend">
+        <div class="quiz-legend-item"><div class="legend-dot" style="background:var(--green)"></div> Correct</div>
+        <div class="quiz-legend-item"><div class="legend-dot" style="background:var(--coral)"></div> Wrong</div>
+        <div class="quiz-legend-item"><div class="legend-dot" style="background:var(--indigo)"></div> Selected</div>
+        <div class="quiz-legend-item"><div class="legend-dot" style="background:var(--navy-4)"></div> Unanswered</div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn-ghost">← Back</button>
+        <button class="btn-quiz-next">Next Question →</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /quiz -->
+
+
+<!-- ================================================================
+     SCREEN 6 — DESIGN SYSTEM
+================================================================ -->
+<div id="screen-design" class="screen">
+  <div class="container">
+    <div class="ds-page">
+      <div style="margin-bottom:32px">
+        <h1 style="font-family:var(--font-head);font-size:32px;font-weight:800;color:var(--text-1);letter-spacing:-1px;margin-bottom:8px">Info Edu — Design System</h1>
+        <p style="color:var(--text-2);font-size:14px">Reference guide for the team — colors, typography, and components used across the platform.</p>
+      </div>
+
+      <!-- Colors -->
+      <div class="ds-section">
+        <div class="ds-section-title">Brand Colors</div>
+        <div class="color-swatches">
+          <div class="color-swatch"><div class="swatch-box" style="background:#4F46E5"></div><div class="swatch-name">Indigo</div><div class="swatch-val">#4F46E5</div></div>
+          <div class="color-swatch"><div class="swatch-box" style="background:#818CF8"></div><div class="swatch-name">Indigo Lt</div><div class="swatch-val">#818CF8</div></div>
+          <div class="color-swatch"><div class="swatch-box" style="background:#0EA5E9"></div><div class="swatch-name">Teal</div><div class="swatch-val">#0EA5E9</div></div>
+          <div class="color-swatch"><div class="swatch-box" style="background:#10B981"></div><div class="swatch-name">Green</div><div class="swatch-val">#10B981</div></div>
+          <div class="color-swatch"><div class="swatch-box" style="background:#F59E0B"></div><div class="swatch-name">Amber</div><div class="swatch-val">#F59E0B</div></div>
+          <div class="color-swatch"><div class="swatch-box" style="background:#F43F5E"></div><div class="swatch-name">Coral</div><div class="swatch-val">#F43F5E</div></div>
+          <div class="color-swatch"><div class="swatch-box" style="background:#8B5CF6"></div><div class="swatch-name">Purple</div><div class="swatch-val">#8B5CF6</div></div>
+          <div class="color-swatch"><div class="swatch-box" style="background:#080D20"></div><div class="swatch-name">Navy</div><div class="swatch-val">#080D20</div></div>
+          <div class="color-swatch"><div class="swatch-box" style="background:var(--navy-3);border:1px solid var(--border)"></div><div class="swatch-name">Card BG</div><div class="swatch-val">navy-3</div></div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div class="ds-section">
+        <div class="ds-section-title">Typography</div>
+        <div class="type-samples">
+          <div style="font-family:var(--font-head);font-size:40px;font-weight:800;color:var(--text-1);letter-spacing:-1.5px">Bricolage Grotesque — H1 Display</div>
+          <div style="font-family:var(--font-head);font-size:28px;font-weight:700;color:var(--text-1);letter-spacing:-0.8px">Section Title — H2 Heading</div>
+          <div style="font-family:var(--font-head);font-size:20px;font-weight:700;color:var(--text-1);letter-spacing:-0.4px">Card Title — H3</div>
+          <div style="font-size:16px;color:var(--text-2);line-height:1.7">DM Sans body text — Used for all paragraph text, descriptions, and explanatory content across the platform. Clear and highly readable.</div>
+          <div style="font-size:13px;color:var(--text-3);font-weight:500">Caption / Meta text — 13px DM Sans · Used for secondary labels, dates, counts</div>
+          <div style="font-size:11px;font-weight:700;color:var(--text-3);letter-spacing:1.5px;text-transform:uppercase">SECTION LABEL — 11PX UPPERCASE</div>
+        </div>
+      </div>
+
+      <!-- Components -->
+      <div class="ds-section">
+        <div class="ds-section-title">Badges & Tags</div>
+        <div class="component-row">
+          <span class="badge badge-indigo">UPSC CSE</span>
+          <span class="badge badge-teal">SSC CGL</span>
+          <span class="badge badge-amber">High Priority</span>
+          <span class="badge badge-green">Completed</span>
+          <span class="badge badge-coral">In Progress</span>
+          <span class="badge badge-purple">PYQ</span>
+        </div>
+        <div class="component-row" style="margin-top:12px">
+          <span class="topic-chip chip-easy" style="font-size:12px;padding:4px 12px">Easy</span>
+          <span class="topic-chip chip-medium" style="font-size:12px;padding:4px 12px">Medium</span>
+          <span class="topic-chip chip-hard" style="font-size:12px;padding:4px 12px">Hard</span>
+          <span class="topic-chip chip-imp" style="font-size:12px;padding:4px 12px">Important</span>
+        </div>
+      </div>
+
+      <div class="ds-section">
+        <div class="ds-section-title">Buttons</div>
+        <div class="component-row">
+          <button class="btn-primary">Primary Button</button>
+          <button class="btn-ghost">Ghost Button</button>
+          <button class="btn-sm btn-sm-solid">Small Primary</button>
+          <button class="btn-sm">Small Outline</button>
+          <button class="btn-quiz-next">Quiz Next →</button>
+        </div>
+      </div>
+
+      <div class="ds-section">
+        <div class="ds-section-title">Page Components Reference</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">
+          <div class="dash-card"><div class="dash-card-title">📋 Chapter Card</div><div style="font-size:12px;color:var(--text-3)">Subject card with progress bar, chapter preview, and CTA button.</div></div>
+          <div class="dash-card"><div class="dash-card-title">📊 Stat Card</div><div style="font-size:12px;color:var(--text-3)">Dashboard metric display — label, large number, change indicator.</div></div>
+          <div class="dash-card"><div class="dash-card-title">🪗 Topic Accordion</div><div style="font-size:12px;color:var(--text-3)">Collapsible topic rows with subtopics, checkboxes, Notes & PYQ buttons.</div></div>
+          <div class="dash-card"><div class="dash-card-title">❓ Quiz Option</div><div style="font-size:12px;color:var(--text-3)">MCQ option with letter badge — states: default, selected, correct, wrong.</div></div>
+          <div class="dash-card"><div class="dash-card-title">📈 Progress Bar</div><div style="font-size:12px;color:var(--text-3)">Subject or chapter progress — label, percent, colored fill on dark track.</div></div>
+          <div class="dash-card"><div class="dash-card-title">🧭 Sidebar Nav</div><div style="font-size:12px;color:var(--text-3)">240px sticky sidebar with section labels, icon items, exam list.</div></div>
+        </div>
+      </div>
+
+      <!-- Pages list -->
+      <div class="ds-section">
+        <div class="ds-section-title">Suggested Team Split — Pages / Modules</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;font-size:13px">
+            <span style="font-weight:600;color:var(--text-1)">Landing Page</span>
+            <span style="color:var(--text-3)">Hero, exam cards, features, testimonials, CTA, footer</span>
+            <span class="badge badge-teal">Frontend</span>
+          </div>
+          <div style="display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;font-size:13px">
+            <span style="font-weight:600;color:var(--text-1)">Auth (Login/Register)</span>
+            <span style="color:var(--text-3)">Sign up, login, forgot password, OAuth, onboarding flow</span>
+            <span class="badge badge-indigo">Full Stack</span>
+          </div>
+          <div style="display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;font-size:13px">
+            <span style="font-weight:600;color:var(--text-1)">Dashboard</span>
+            <span style="color:var(--text-3)">Stats, today's plan, activity feed, subject progress widget</span>
+            <span class="badge badge-indigo">Full Stack</span>
+          </div>
+          <div style="display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;font-size:13px">
+            <span style="font-weight:600;color:var(--text-1)">Subjects / Chapters</span>
+            <span style="color:var(--text-3)">Subject grid, filter/search, chapter detail, topic accordion</span>
+            <span class="badge badge-teal">Frontend</span>
+          </div>
+          <div style="display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;font-size:13px">
+            <span style="font-weight:600;color:var(--text-1)">Content Pages</span>
+            <span style="color:var(--text-3)">Topic content viewer, notes, bookmarks, highlight, share</span>
+            <span class="badge badge-teal">Frontend</span>
+          </div>
+          <div style="display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;font-size:13px">
+            <span style="font-weight:600;color:var(--text-1)">Quiz / Test Engine</span>
+            <span style="color:var(--text-3)">Question renderer, timer, scoring, results, analytics</span>
+            <span class="badge badge-amber">Complex</span>
+          </div>
+          <div style="display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;font-size:13px">
+            <span style="font-weight:600;color:var(--text-1)">Current Affairs</span>
+            <span style="color:var(--text-3)">Daily digest, exam-tag filter, search, archiving</span>
+            <span class="badge badge-indigo">Full Stack</span>
+          </div>
+          <div style="display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;font-size:13px">
+            <span style="font-weight:600;color:var(--text-1)">Study Planner</span>
+            <span style="color:var(--text-3)">Auto-schedule from exam date, calendar view, adjustments</span>
+            <span class="badge badge-amber">Complex</span>
+          </div>
+          <div style="display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;font-size:13px">
+            <span style="font-weight:600;color:var(--text-1)">Admin Panel</span>
+            <span style="color:var(--text-3)">Content CMS, user management, analytics, exam config</span>
+            <span class="badge badge-coral">Backend</span>
+          </div>
+          <div style="display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;font-size:13px">
+            <span style="font-weight:600;color:var(--text-1)">Backend / DB</span>
+            <span style="color:var(--text-3)">API, auth, content DB, progress tracking, PYQ storage</span>
+            <span class="badge badge-coral">Backend</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /design -->
+
+
+<script>
+const API_BASE = 'http://localhost:8000/api';
+const appState = {
+  userId: 1,
+  exam: 'UPSC',
+  search: '',
+  status: '',
+  subjects: [],
+  selectedSubject: null,
+  chapters: [],
+  selectedChapter: null,
+  topics: [],
+  questions: [],
+  chapterEntries: {},
+  openCatalogChapters: {},
+  entryResources: {},
+  openEntryCards: {},
+  activeResourceDetail: null,
+};
+
+function switchScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.screen-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  if (typeof event !== 'undefined' && event && event.target) {
+    event.target.classList.add('active');
+  }
+  window.scrollTo(0, 0);
+}
+
+function activateScreenButton(label) {
+  document.querySelectorAll('.screen-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.includes(label));
+  });
+}
+
+function getChildElements(node, tagName) {
+  return Array.from(node.children).filter(child => child.tagName === tagName);
+}
+
+function getFirstChild(node, tagName) {
+  return getChildElements(node, tagName)[0] || null;
+}
+
+function getText(node, tagName) {
+  const child = getFirstChild(node, tagName);
+  return child ? child.textContent : '';
+}
+
+function parseItems(parentNode, itemTag) {
+  if (!parentNode) return [];
+  return getChildElements(parentNode, itemTag);
+}
+
+function parseSubjectNode(node) {
+  return {
+    id: Number(getText(node, 'id') || 0),
+    name: getText(node, 'name'),
+    exam_id: getText(node, 'exam_id'),
+    icon: getText(node, 'icon'),
+    total_chapters: Number(getText(node, 'total_chapters') || 0),
+    priority_level: getText(node, 'priority_level'),
+    supported_exams: parseItems(getFirstChild(node, 'supported_exams'), 'supported_exam').map(item => item.textContent),
+    preview_points: parseItems(getFirstChild(node, 'preview_points'), 'preview_point').map(item => item.textContent),
+    accent_color: getText(node, 'accent_color'),
+    chapter_count: Number(getText(node, 'chapter_count') || 0),
+    topic_count: Number(getText(node, 'topic_count') || 0),
+    completed_topics: Number(getText(node, 'completed_topics') || 0),
+    progress_percent: Number(getText(node, 'progress_percent') || 0),
+    learning_status: getText(node, 'learning_status'),
+    action_label: getText(node, 'action_label'),
+    is_bookmarked: getText(node, 'is_bookmarked') === 'true',
+  };
+}
+
+function parseChapterNode(node) {
+  return {
+    id: Number(getText(node, 'id') || 0),
+    subject_id: Number(getText(node, 'subject_id') || 0),
+    title: getText(node, 'title'),
+    resource_summary: getText(node, 'resource_summary'),
+    total_topics: Number(getText(node, 'total_topics') || 0),
+    topic_count: Number(getText(node, 'topic_count') || 0),
+    completed_topics: Number(getText(node, 'completed_topics') || 0),
+    progress_percent: Number(getText(node, 'progress_percent') || 0),
+  };
+}
+
+function parseTopicNode(node) {
+  return {
+    id: Number(getText(node, 'id') || 0),
+    chapter_id: Number(getText(node, 'chapter_id') || 0),
+    title: getText(node, 'title'),
+    difficulty: getText(node, 'difficulty'),
+    is_important: Number(getText(node, 'is_important') || 0),
+    is_completed: Number(getText(node, 'is_completed') || 0),
+  };
+}
+
+function parseQuestionNode(node) {
+  return {
+    id: Number(getText(node, 'id') || 0),
+    topic_id: Number(getText(node, 'topic_id') || 0),
+    topic_title: getText(node, 'topic_title'),
+    chapter_id: Number(getText(node, 'chapter_id') || 0),
+    chapter_title: getText(node, 'chapter_title'),
+    question: getText(node, 'question'),
+    answer: getText(node, 'answer'),
+    year: Number(getText(node, 'year') || 0),
+    exam: getText(node, 'exam'),
+    options: parseItems(getFirstChild(node, 'options'), 'option').map(item => item.textContent),
+  };
+}
+
+function parseChapterEntryNode(node) {
+  return {
+    id: Number(getText(node, 'id') || 0),
+    chapter_id: Number(getText(node, 'chapter_id') || 0),
+    title: getText(node, 'title'),
+    entry_type: getText(node, 'entry_type'),
+    meta_text: getText(node, 'meta_text'),
+    image_url: getText(node, 'image_url'),
+    display_order: Number(getText(node, 'display_order') || 0),
+  };
+}
+
+function parseEntryResourceNode(node) {
+  return {
+    id: Number(getText(node, 'id') || 0),
+    chapter_entry_id: Number(getText(node, 'chapter_entry_id') || 0),
+    title: getText(node, 'title'),
+    resource_type: getText(node, 'resource_type'),
+    summary: getText(node, 'summary'),
+    meta_text: getText(node, 'meta_text'),
+    thumbnail_url: getText(node, 'thumbnail_url'),
+    content_text: getText(node, 'content_text'),
+    display_order: Number(getText(node, 'display_order') || 0),
+  };
+}
+
+function parseResourceDetailXml(xml) {
+  const dataNode = getFirstChild(xml.documentElement, 'data');
+  const resourceNode = getFirstChild(dataNode, 'resource');
+  const sectionsNode = getFirstChild(dataNode, 'sections');
+
+  return {
+    resource: resourceNode
+      ? {
+          id: Number(getText(resourceNode, 'id') || 0),
+          chapter_entry_id: Number(getText(resourceNode, 'chapter_entry_id') || 0),
+          title: getText(resourceNode, 'title'),
+          resource_type: getText(resourceNode, 'resource_type'),
+          summary: getText(resourceNode, 'summary'),
+          meta_text: getText(resourceNode, 'meta_text'),
+          thumbnail_url: getText(resourceNode, 'thumbnail_url'),
+          content_text: getText(resourceNode, 'content_text'),
+        }
+      : null,
+    article_html: getText(dataNode, 'article_html'),
+    aside_html: getText(dataNode, 'aside_html'),
+    sections: parseItems(sectionsNode, 'section').map((section) => ({
+      heading: getText(section, 'heading'),
+      body: getText(section, 'body'),
+      image_url: getText(section, 'image_url'),
+      bullets: parseItems(getFirstChild(section, 'bullets'), 'bullet').map((item) => item.textContent),
+    })),
+  };
+}
+
+async function fetchXml(url, options = {}) {
+  const finalUrl = url.includes('?') ? `${url}&_ts=${Date.now()}` : `${url}?_ts=${Date.now()}`;
+  const response = await fetch(finalUrl, {
+    ...options,
+    cache: 'no-store',
+    headers: {
+      ...(options.headers || {}),
+      'Cache-Control': 'no-cache',
+      Pragma: 'no-cache',
+    },
+  });
+  if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+  const text = await response.text();
+  return new DOMParser().parseFromString(text, 'application/xml');
+}
+
+function getExamLabel(exam) {
+  return exam === 'SSC' ? 'SSC CGL' : exam === 'TNPSC' ? 'TNPSC Group 2' : 'UPSC CSE';
+}
+
+function bindQuizOptions() {
+  document.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      document.querySelectorAll('.quiz-option').forEach(o => {
+        o.classList.remove('selected');
+        o.querySelector('.option-letter').style.background = '';
+        o.querySelector('.option-letter').style.color = '';
+      });
+      this.classList.add('selected');
+    });
+  });
+}
+
+function bindTopicAccordion() {
+  document.querySelectorAll('.topic-header').forEach(header => {
+    header.addEventListener('click', function() {
+      const body = this.nextElementSibling;
+      const isOpen = this.classList.contains('open');
+      document.querySelectorAll('.topic-header').forEach(item => item.classList.remove('open'));
+      document.querySelectorAll('.topic-body').forEach(item => item.style.display = 'none');
+      if (!isOpen && body && body.classList.contains('topic-body')) {
+        this.classList.add('open');
+        body.style.display = 'block';
+      }
+    });
+  });
+
+  document.querySelectorAll('.topic-header:not(.open)').forEach(header => {
+    const body = header.nextElementSibling;
+    if (body && body.classList.contains('topic-body')) body.style.display = 'none';
+  });
+}
+
+function renderSubjects() {
+  const grid = document.getElementById('subjectsGrid');
+  const summary = document.getElementById('subjectsSummary');
+  const examLabel = document.getElementById('subjectsExamLabel');
+
+  examLabel.textContent = getExamLabel(appState.exam);
+  const totalChapters = appState.subjects.reduce((sum, item) => sum + Number(item.chapter_count || 0), 0);
+  const totalTopics = appState.subjects.reduce((sum, item) => sum + Number(item.topic_count || 0), 0);
+  summary.textContent = `${appState.subjects.length} subjects · ${totalChapters} chapters · ${totalTopics} topics`;
+
+  grid.innerHTML = appState.subjects.map(subject => `
+    <div class="subject-card" data-subject-id="${subject.id}">
+      <div class="subject-card-header">
+        <div class="subject-big-icon" style="background:${subject.accent_color || '#5B4CF0'}22">${subject.icon || '📘'}</div>
+        <div>
+          <div class="subject-title">${subject.name}</div>
+          <div class="subject-subtitle">${subject.chapter_count} chapters · ${subject.topic_count} topics</div>
+        </div>
+      </div>
+      <div class="subject-card-body">
+        <div class="subject-meta-row">
+          <div class="subject-meta-item">⚖️ <span>${subject.priority_level || 'Medium Priority'}</span></div>
+          <div class="subject-meta-item">📌 <span>${(subject.supported_exams || []).join(', ')}</span></div>
+        </div>
+        <div class="subject-chapter-preview">
+          ${(subject.preview_points || []).map(point => `<div class="chapter-preview-item"><span class="chapter-dot"></span>${point}</div>`).join('')}
+        </div>
+      </div>
+      <div class="subject-card-footer">
+        <div class="subject-progress-mini">
+          <div class="subject-progress-mini-label"><span>Progress</span><span>${subject.progress_percent}%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${subject.progress_percent}%;background:${subject.accent_color || '#5B4CF0'}"></div></div>
+        </div>
+        <button class="btn-sm ${subject.action_label === 'Continue' ? 'btn-sm-solid' : ''}" onclick="openSubject(${subject.id})">${subject.action_label} →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderChapter() {
+  if (!appState.selectedSubject || !appState.selectedChapter) return;
+
+  const subject = appState.selectedSubject;
+  const chapter = appState.selectedChapter;
+  const completedTopics = appState.topics.filter(topic => Number(topic.is_completed) === 1).length;
+  const progressPercent = appState.topics.length ? Math.round((completedTopics / appState.topics.length) * 100) : 0;
+
+  document.getElementById('chapterBreadcrumb').innerHTML = `<span>Subjects</span> / <span>${subject.name}</span> / <span>${chapter.title}</span>`;
+  document.getElementById('chapterIcon').textContent = subject.icon || '📘';
+  document.getElementById('chapterIcon').style.background = `${subject.accent_color || '#5B4CF0'}22`;
+  document.getElementById('chapterTitle').textContent = chapter.title;
+  document.getElementById('chapterSubtitle').textContent = `${subject.name} chapter loaded from backend with ${appState.topics.length} topics and ${appState.questions.length} PYQs.`;
+  document.getElementById('chapterInfoChips').innerHTML = `
+    <div class="chip"><span class="chip-icon">📘</span>${subject.name}</div>
+    <div class="chip"><span class="chip-icon">⭐</span>${subject.priority_level || 'Medium Priority'}</div>
+    <div class="chip"><span class="chip-icon">📌</span>${(subject.supported_exams || []).join(', ')}</div>
+    <div class="chip"><span class="chip-icon">✅</span>${progressPercent}% complete</div>
+  `;
+  document.getElementById('chapterPicker').innerHTML = appState.chapters.map(item => `
+    <button class="btn-sm ${item.id === chapter.id ? 'btn-sm-solid' : ''}" onclick="openChapter(${item.id})">${item.title}</button>
+  `).join('');
+  document.getElementById('chapterTopicsList').innerHTML = appState.topics.map((topic, index) => {
+    const topicQuestions = appState.questions.filter(question => Number(question.topic_id) === Number(topic.id));
+    return `
+      <div class="topic-section">
+        <div class="topic-header ${index === 0 ? 'open' : ''}">
+          <div class="topic-number">${String(index + 1).padStart(2, '0')}</div>
+          <div class="topic-title">${topic.title}</div>
+          <div class="topic-meta-chips">
+            <span class="topic-chip chip-${String(topic.difficulty || 'Medium').toLowerCase()}">${topic.difficulty || 'Medium'}</span>
+            ${Number(topic.is_important) ? '<span class="topic-chip chip-imp">Important</span>' : ''}
+          </div>
+          <div class="topic-expand">▼</div>
+        </div>
+        <div class="topic-body" style="display:${index === 0 ? 'block' : 'none'}">
+          <div class="subtopic-list">
+            <div class="subtopic-item">
+              <div class="subtopic-check ${Number(topic.is_completed) ? 'done' : ''}">${Number(topic.is_completed) ? '✓' : ''}</div>
+              <div class="subtopic-title">${topic.title}</div>
+              <div class="subtopic-actions">
+                <div class="subtopic-btn">${topicQuestions.length} PYQ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('chapterRingText').textContent = `${progressPercent}%`;
+  document.getElementById('chapterProgressInfo').innerHTML = `
+    <div class="progress-info-title">${progressPercent > 0 ? 'In Progress' : 'Not Started'}</div>
+    <div class="progress-info-sub">${completedTopics} of ${appState.topics.length} topics done</div>
+    <div style="margin-top:8px"><button class="btn-sm btn-sm-solid" style="font-size:11px;padding:5px 12px">Resume →</button></div>
+  `;
+  document.getElementById('chapterProgressMeta').innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:6px"><span>Topics</span><span>${completedTopics}/${appState.topics.length}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:6px"><span>Questions</span><span>${appState.questions.length}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3)"><span>Status</span><span>${progressPercent > 0 ? 'In Progress' : 'Not Started'}</span></div>
+  `;
+  document.getElementById('chapterExamTags').innerHTML = (subject.supported_exams || []).map((exam, index) => `
+    <div class="exam-tag-detail" ${index === 0 ? 'style="color:var(--indigo-lt);border-color:rgba(79,70,229,0.3)"' : ''}>${exam}</div>
+  `).join('');
+  document.getElementById('chapterPyqList').innerHTML = appState.questions.slice(0, 6).map(question => `
+    <div class="pyq-item">
+      <div class="pyq-year">${question.exam || 'Exam'} ${question.year || ''}</div>
+      ${question.question}
+    </div>
+  `).join('') || '<div class="pyq-item"><div class="pyq-year">No PYQ</div>No questions found for this chapter.</div>';
+
+  bindTopicAccordion();
+}
+
+function renderChapterCatalog() {
+  if (!appState.selectedSubject) return;
+
+  const subject = appState.selectedSubject;
+  document.getElementById('chapterBreadcrumb').innerHTML = `<span>Subjects</span> / <span>${subject.name}</span> / <span>All Chapters</span>`;
+  document.getElementById('chapterIcon').textContent = subject.icon || '📘';
+  document.getElementById('chapterIcon').style.background = `${subject.accent_color || '#5B4CF0'}22`;
+  document.getElementById('chapterTitle').textContent = `${subject.name} Chapters`;
+  document.getElementById('chapterSubtitle').textContent = `All chapter data below is loaded from backend XML. Click any chapter to view its inner topics and PYQ data.`;
+  document.getElementById('chapterInfoChips').innerHTML = `
+    <div class="chip"><span class="chip-icon">📘</span>${subject.name}</div>
+    <div class="chip"><span class="chip-icon">📌</span>${(subject.supported_exams || []).join(', ')}</div>
+    <div class="chip"><span class="chip-icon">📚</span>${appState.chapters.length} chapters</div>
+  `;
+  document.getElementById('chapterPicker').innerHTML = '';
+  document.getElementById('chapterTopicsList').innerHTML = appState.chapters.map((chapter, index) => `
+    <div class="topic-section">
+      <div class="topic-header ${appState.openCatalogChapters[chapter.id] ? 'open' : ''}" style="border-radius:${appState.openCatalogChapters[chapter.id] ? '12px 12px 0 0' : '12px'};cursor:pointer" onclick="toggleCatalogChapter(${chapter.id})">
+        <div class="topic-number">${String(index + 1).padStart(2, '0')}</div>
+        <div style="flex:1">
+          <div class="topic-title">${chapter.title}</div>
+          <div style="font-size:13px;color:var(--text-3);margin-top:4px">${chapter.resource_summary || `${chapter.topic_count || chapter.total_topics || 0} topics`}</div>
+        </div>
+        <div class="topic-expand">▼</div>
+      </div>
+      <div class="topic-body" style="display:${appState.openCatalogChapters[chapter.id] ? 'block' : 'none'};padding:0 18px 16px;background:var(--card-bg);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px">
+        ${renderCatalogEntries(chapter)}
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('chapterRingText').textContent = `${subject.progress_percent || 0}%`;
+  document.getElementById('chapterProgressInfo').innerHTML = `
+    <div class="progress-info-title">${subject.name}</div>
+    <div class="progress-info-sub">${appState.chapters.length} chapters available</div>
+    <div style="margin-top:8px"><button class="btn-sm btn-sm-solid" style="font-size:11px;padding:5px 12px" onclick="openChapter(${appState.chapters[0]?.id || 1})">Open First →</button></div>
+  `;
+  document.getElementById('chapterProgressMeta').innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:6px"><span>Chapters</span><span>${appState.chapters.length}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:6px"><span>Topics</span><span>${appState.chapters.reduce((sum, item) => sum + Number(item.topic_count || item.total_topics || 0), 0)}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3)"><span>Status</span><span>Backend XML Live</span></div>
+  `;
+  document.getElementById('chapterExamTags').innerHTML = (subject.supported_exams || []).map((exam, index) => `
+    <div class="exam-tag-detail" ${index === 0 ? 'style="color:var(--indigo-lt);border-color:rgba(79,70,229,0.3)"' : ''}>${exam}</div>
+  `).join('');
+  document.getElementById('chapterPyqList').innerHTML = `
+    <div class="pyq-item">
+      <div class="pyq-year">${subject.name}</div>
+      First 2 chapters below are now loading nested item data from backend XML.
+    </div>
+  `;
+}
+
+function renderCatalogEntries(chapter) {
+  const entries = appState.chapterEntries[chapter.id];
+
+  if (Array.isArray(entries) && entries.length) {
+    return `
+      <div style="display:flex;flex-direction:column;gap:10px;padding-top:14px">
+        ${entries.map((entry, entryIndex) => `
+          <div style="display:flex;flex-direction:column;gap:10px;padding:12px 14px;background:var(--navy-3);border:1px solid var(--border);border-radius:10px">
+            <div style="display:flex;align-items:center;gap:14px;cursor:pointer" onclick="toggleEntryResources(${entry.id}, event)">
+            <div class="topic-number" style="min-width:44px">${String(entryIndex + 1).padStart(2, '0')}</div>
+            ${entry.image_url ? `
+              <div style="position:relative;width:52px;height:52px;flex-shrink:0">
+                <img src="${entry.image_url}" alt="${entry.title}" style="width:52px;height:52px;border-radius:8px;object-fit:cover;border:1px solid var(--border);background:var(--navy-4)">
+                ${entry.entry_type === 'video' ? '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,13,32,0.18);border-radius:8px"><div style="width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.88);display:flex;align-items:center;justify-content:center;color:#111827;font-size:10px">▶</div></div>' : ''}
+              </div>
+            ` : ''}
+            <div style="flex:1">
+              <div style="font-size:14px;font-weight:600;color:var(--text-1)">${entry.title}</div>
+              <div style="font-size:12px;color:var(--text-3);margin-top:4px">${entry.meta_text || 'Backend XML item'}</div>
+            </div>
+            <div class="subtopic-btn">${
+              entry.entry_type === 'document' ? 'DOC'
+              : entry.entry_type === 'video' ? 'VIDEO'
+              : entry.entry_type === 'quiz' ? 'TEST'
+              : entry.entry_type === 'audio' ? 'AUDIO'
+              : entry.entry_type === 'flashcard' ? 'CARD'
+              : 'XML'
+            }</div>
+            </div>
+            ${renderEntryResources(entry)}
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  if (entries && entries.length === 0) {
+    return `<div style="padding-top:14px;font-size:13px;color:var(--text-3)">This chapter is ready for XML wiring next. First 10 chapters are completed now.</div>`;
+  }
+
+  return `<div style="padding-top:14px"><button class="btn-sm btn-sm-solid" onclick="toggleCatalogChapter(${chapter.id}, true, event)">Load XML Items</button></div>`;
+}
+
+async function toggleCatalogChapter(chapterId, forceReload = false, event = null) {
+  if (event) event.stopPropagation();
+
+  const isOpen = Boolean(appState.openCatalogChapters[chapterId]);
+  if (isOpen && !forceReload) {
+    delete appState.openCatalogChapters[chapterId];
+    renderChapterCatalog();
+    return;
+  }
+
+  appState.openCatalogChapters[chapterId] = true;
+
+  if (!Object.prototype.hasOwnProperty.call(appState.chapterEntries, chapterId) || forceReload) {
+    const entriesXml = await fetchXml(`${API_BASE}/chapter-content/${chapterId}?format=xml`);
+    appState.chapterEntries[chapterId] = parseItems(getFirstChild(entriesXml.documentElement, 'data'), 'item').map(parseChapterEntryNode);
+  }
+
+  renderChapterCatalog();
+}
+
+function renderEntryResources(entry) {
+  const isOpen = Boolean(appState.openEntryCards[entry.id]);
+  if (!isOpen) return '';
+
+  const resources = appState.entryResources[entry.id] || [];
+  if (!resources.length) {
+    return `<div style="padding:6px 4px 2px 58px;font-size:13px;color:var(--text-3)">Preparing XML study resources...</div>`;
+  }
+
+  return `
+    <div style="margin-left:58px;display:grid;gap:10px">
+      ${resources.map((resource) => `
+        <div style="display:grid;gap:10px;padding:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px">
+          <div style="display:flex;gap:12px;align-items:flex-start;cursor:pointer" onclick="openResourceDetail(${resource.id}, event)">
+            ${resource.thumbnail_url ? `<img src="${resource.thumbnail_url}" alt="${resource.title}" style="width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--navy-4);border:1px solid var(--border)">` : ''}
+            <div style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px">
+              <div style="font-size:14px;font-weight:600;color:var(--text-1);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(129,140,248,.35)" onclick="openResourceDetail(${resource.id}, event)">${resource.title}</div>
+              <span class="subtopic-btn">${
+                resource.resource_type === 'document' ? 'DOC'
+                : resource.resource_type === 'video' ? 'VIDEO'
+                : resource.resource_type === 'quiz' ? 'TEST'
+                : resource.resource_type === 'audio' ? 'AUDIO'
+                : resource.resource_type === 'flashcard' ? 'CARD'
+                : 'PREP'
+              }</span>
+            </div>
+            <div style="font-size:12px;color:var(--indigo-lt);margin-bottom:4px">${resource.summary || ''}</div>
+            <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">${resource.meta_text || ''}</div>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderStudyResourceDetail(entryId, resource) {
+  return '';
+  const openKey = `${entryId}-${resource.id}`;
+  if (!appState.openStudyResources[openKey]) return '';
+
+  const notesBlock = `
+    <div style="padding:14px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,0.02)">
+      <div style="font-size:13px;font-weight:700;color:var(--text-1);margin-bottom:8px">Overview Notes</div>
+      <div style="font-size:13px;line-height:1.7;color:var(--text-2)">${resource.content_text || 'Focused notes for quick exam revision.'}</div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <span class="subtopic-btn">Exam Focus</span>
+        <span class="subtopic-btn">Quick Revision</span>
+        <span class="subtopic-btn">${resource.meta_text || 'Study Material'}</span>
+      </div>
+    </div>
+  `;
+
+  const videoBlock = `
+    <div style="padding:14px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,0.02)">
+      <div style="font-size:13px;font-weight:700;color:var(--text-1);margin-bottom:10px">Prep Video</div>
+      <div style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:var(--navy-4)">
+        ${resource.thumbnail_url ? `<div style="position:relative;width:96px;height:64px;flex-shrink:0"><img src="${resource.thumbnail_url}" alt="${resource.title}" style="width:96px;height:64px;object-fit:cover;border-radius:8px"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;color:#111827;font-size:13px">▶</div></div></div>` : ''}
+        <div>
+          <div style="font-size:14px;font-weight:600;color:var(--text-1)">${resource.title} Lesson</div>
+          <div style="font-size:12px;color:var(--text-3);margin-top:4px">${resource.meta_text || 'Video lesson'}</div>
+          <div style="font-size:12px;color:var(--text-2);margin-top:8px">Concept explanation, important points, likely PYQ angle and revision strategy.</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const quizBlock = `
+    <div style="padding:14px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,0.02)">
+      <div style="font-size:13px;font-weight:700;color:var(--text-1);margin-bottom:10px">Practice Test</div>
+      <div style="display:grid;gap:10px">
+        <div style="padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--navy-4)">
+          <div style="font-size:13px;color:var(--text-1);margin-bottom:6px">1. Which statement best matches ${resource.title}?</div>
+          <div style="font-size:12px;color:var(--text-2)">A. Static recall only</div>
+          <div style="font-size:12px;color:var(--text-2)">B. Exam-oriented concept application</div>
+          <div style="font-size:12px;color:var(--text-2)">C. Unrelated current event</div>
+          <div style="font-size:12px;color:var(--text-2)">D. None of the above</div>
+        </div>
+        <div style="padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--navy-4)">
+          <div style="font-size:13px;color:var(--text-1);margin-bottom:6px">2. Best way to revise this topic before exam?</div>
+          <div style="font-size:12px;color:var(--text-2)">A. Skip examples</div>
+          <div style="font-size:12px;color:var(--text-2)">B. Read notes + solve MCQs + revise PYQ angle</div>
+          <div style="font-size:12px;color:var(--text-2)">C. Watch only one video</div>
+          <div style="font-size:12px;color:var(--text-2)">D. Ignore summaries</div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn-sm">Save Progress</button>
+          <button class="btn-sm btn-sm-solid">Start Test</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const pyqBlock = `
+    <div style="padding:14px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,0.02)">
+      <div style="font-size:13px;font-weight:700;color:var(--text-1);margin-bottom:8px">PYQ / Exam Angle</div>
+      <div style="font-size:13px;line-height:1.7;color:var(--text-2)">
+        This topic usually appears as definition-based, comparison-based, or application-oriented questions. Focus on constitutional/legal basis, functions, limitations, and recent relevance.
+      </div>
+    </div>
+  `;
+
+  return `
+    <div style="margin-left:60px;display:grid;gap:10px">
+      ${notesBlock}
+      ${(resource.resource_type === 'video' || resource.resource_type === 'document') ? videoBlock : ''}
+      ${(resource.resource_type === 'quiz' || resource.resource_type === 'document' || resource.resource_type === 'flashcard') ? quizBlock : ''}
+      ${pyqBlock}
+    </div>
+  `;
+}
+
+function toggleStudyResource(entryId, resourceId, event = null) {
+  if (event) event.stopPropagation();
+  const key = `${entryId}-${resourceId}`;
+  if (appState.openStudyResources[key]) delete appState.openStudyResources[key];
+  else appState.openStudyResources[key] = true;
+  renderChapterCatalog();
+}
+
+function ensureResourcePage() {
+  if (document.getElementById('screen-resource')) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .resource-page{min-height:100vh;background:#f8fafc;color:#111827}
+    .resource-shell{max-width:1180px;margin:0 auto;padding:28px 24px 48px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px}
+    .resource-main{background:#fff;border:1px solid #e5e7eb;border-radius:24px;padding:28px}
+    .resource-aside{display:grid;gap:16px;align-content:start}
+    .resource-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}
+    .resource-close{border:none;background:#111827;color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer}
+    .resource-card{border:1px solid #e5e7eb;border-radius:18px;padding:22px;background:#fff}
+    .resource-card h3{font-size:28px;line-height:1.2;margin-bottom:8px}
+    .resource-meta{font-size:14px;color:#64748b}
+    .resource-section{border-top:1px solid #e5e7eb;padding:24px 0}
+    .resource-section:first-of-type{border-top:none}
+    .resource-section h4{font-size:19px;margin-bottom:10px;color:#0f172a}
+    .resource-section p{font-size:15px;line-height:1.9;color:#334155}
+    .resource-section ul{margin-top:12px;padding-left:20px;color:#334155;line-height:1.9}
+    .resource-banner{width:100%;max-height:320px;object-fit:cover;border-radius:16px;border:1px solid #e5e7eb;margin-top:14px}
+    .resource-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .resource-pill{background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600}
+    .resource-sidecard{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:18px}
+    .resource-sidecard h5{font-size:15px;margin-bottom:10px;color:#111827}
+    .resource-sidecard p,.resource-sidecard li{font-size:13px;color:#475569;line-height:1.7}
+    .resource-sidecard ul{padding-left:18px}
+    @media (max-width: 980px){
+      .resource-shell{grid-template-columns:1fr}
+    }
+  `;
+  document.head.appendChild(style);
+
+  const screen = document.createElement('div');
+  screen.id = 'screen-resource';
+  screen.className = 'screen';
+  screen.innerHTML = `
+    <div class="resource-page">
+      <div class="resource-shell">
+        <div class="resource-main">
+          <div class="resource-top">
+            <div>
+              <div style="font-size:12px;font-weight:700;color:#4f46e5;letter-spacing:.08em;text-transform:uppercase">Study Resource</div>
+              <div id="resourceDetailHeader"></div>
+            </div>
+            <button class="resource-close" onclick="closeResourceDetail()">Back</button>
+          </div>
+          <div id="resourceDetailBody"></div>
+        </div>
+        <aside class="resource-aside" id="resourceDetailAside"></aside>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(screen);
+}
+
+function closeResourceDetail() {
+  switchScreen('chapter');
+  activateScreenButton('Chapter Detail');
+}
+
+function renderResourceDetail() {
+  ensureResourcePage();
+  const detail = appState.activeResourceDetail;
+  if (!detail || !detail.resource) return;
+
+  document.getElementById('resourceDetailHeader').innerHTML = `
+    <h2 style="font-size:30px;line-height:1.25;color:#111827;margin:8px 0">${detail.resource.title}</h2>
+    <div class="resource-meta">${detail.resource.summary || ''} · ${detail.resource.meta_text || ''}</div>
+  `;
+
+  document.getElementById('resourceDetailBody').innerHTML = `
+    <div class="resource-card">
+      <h3>${detail.resource.title}</h3>
+      <div class="resource-meta">${detail.resource.summary || ''}</div>
+      <div class="resource-actions">
+        <span class="resource-pill">${detail.resource.resource_type || 'study'}</span>
+        <span class="resource-pill">${detail.resource.meta_text || 'Exam preparation'}</span>
+      </div>
+      ${detail.resource.thumbnail_url ? `<img class="resource-banner" src="${detail.resource.thumbnail_url}" alt="${detail.resource.title}">` : ''}
+    </div>
+    ${detail.article_html ? detail.article_html : detail.sections.map((section) => `
+      <section class="resource-section">
+        <h4>${section.heading}</h4>
+        <p>${section.body}</p>
+        ${section.image_url ? `<img class="resource-banner" src="${section.image_url}" alt="${section.heading}">` : ''}
+        ${section.bullets && section.bullets.length ? `<ul>${section.bullets.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''}
+      </section>
+    `).join('')}
+  `;
+
+  document.getElementById('resourceDetailAside').innerHTML = detail.aside_html || `
+    <div class="resource-sidecard">
+      <h5>Resource Info</h5>
+      <p>${detail.resource.summary || 'Study material'}</p>
+      <p style="margin-top:8px">${detail.resource.meta_text || 'Exam preparation content'}</p>
+    </div>
+    <div class="resource-sidecard">
+      <h5>How To Use</h5>
+      <ul>
+        <li>Read the overview first.</li>
+        <li>Revise section-wise bullets.</li>
+        <li>Go back and open test/video resources next.</li>
+      </ul>
+    </div>
+    <div class="resource-sidecard">
+      <h5>Quick Action</h5>
+      <p>After reading this page, return to chapter detail and continue with tests, videos, and revision cards.</p>
+    </div>
+  `;
+
+  switchScreen('resource');
+}
+
+async function openResourceDetail(resourceId, event = null) {
+  if (event) event.stopPropagation();
+  const xml = await fetchXml(`${API_BASE}/resource-detail/${resourceId}?format=xml`, {
+    headers: { Accept: 'application/xml' },
+  });
+  const parsed = parseResourceDetailXml(xml);
+  if (!parsed || !parsed.resource) {
+    throw new Error('Resource detail XML is empty');
+  }
+  appState.activeResourceDetail = parsed;
+  renderResourceDetail();
+}
+
+async function toggleEntryResources(entryId, event = null) {
+  if (event) event.stopPropagation();
+
+  if (appState.openEntryCards[entryId]) {
+    delete appState.openEntryCards[entryId];
+    renderChapterCatalog();
+    return;
+  }
+
+  appState.openEntryCards[entryId] = true;
+  if (!appState.entryResources[entryId]) {
+    const xml = await fetchXml(`${API_BASE}/entry-content/${entryId}?format=xml`);
+    appState.entryResources[entryId] = parseItems(getFirstChild(xml.documentElement, 'data'), 'item').map(parseEntryResourceNode);
+  }
+  renderChapterCatalog();
+}
+
+async function loadSubjects() {
+  const params = new URLSearchParams({ exam: appState.exam, userId: appState.userId });
+  if (appState.search) params.set('search', appState.search);
+  if (appState.status === 'bookmarked') params.set('bookmarked', 'true');
+  else if (appState.status) params.set('status', appState.status);
+
+  params.set('format', 'xml');
+  const xml = await fetchXml(`${API_BASE}/subjects?${params.toString()}`);
+  appState.subjects = parseItems(getFirstChild(xml.documentElement, 'data'), 'item').map(parseSubjectNode);
+  renderSubjects();
+}
+
+async function openSubject(subjectId) {
+  const subject = appState.subjects.find(item => Number(item.id) === Number(subjectId));
+  if (!subject) return;
+  appState.selectedSubject = subject;
+  const chaptersXml = await fetchXml(`${API_BASE}/chapters/${subjectId}?userId=${appState.userId}&format=xml`);
+  appState.chapters = parseItems(getFirstChild(chaptersXml.documentElement, 'data'), 'item').map(parseChapterNode);
+  appState.selectedChapter = null;
+  appState.chapterEntries = {};
+  appState.openCatalogChapters = {};
+  appState.entryResources = {};
+  appState.openEntryCards = {};
+  appState.openStudyResources = {};
+  renderChapterCatalog();
+  switchScreen('chapter');
+  activateScreenButton('Chapter Detail');
+}
+
+async function openChapter(chapterId, switchView = true) {
+  appState.selectedChapter = appState.chapters.find(item => Number(item.id) === Number(chapterId)) || null;
+  const [topicsXml, questionsXml] = await Promise.all([
+    fetchXml(`${API_BASE}/topics/${chapterId}?userId=${appState.userId}&format=xml`),
+    fetchXml(`${API_BASE}/questions/${chapterId}?exam=${appState.exam}&format=xml`),
+  ]);
+  appState.topics = parseItems(getFirstChild(topicsXml.documentElement, 'data'), 'item').map(parseTopicNode);
+  appState.questions = parseItems(getFirstChild(questionsXml.documentElement, 'data'), 'item').map(parseQuestionNode);
+  renderChapter();
+  if (switchView) {
+    switchScreen('chapter');
+    activateScreenButton('Chapter Detail');
+  }
+}
+
+function setupSubjectsPage() {
+  document.getElementById('subjectSearch').addEventListener('input', async function() {
+    appState.search = this.value.trim();
+    await loadSubjects();
+  });
+
+  document.getElementById('examFilter').addEventListener('change', async function() {
+    appState.exam = this.value;
+    await loadSubjects();
+  });
+
+  document.querySelectorAll('.filter-tab').forEach(button => {
+    button.addEventListener('click', async function() {
+      document.querySelectorAll('.filter-tab').forEach(item => item.classList.remove('active'));
+      this.classList.add('active');
+      appState.status = this.dataset.status || '';
+      await loadSubjects();
+    });
+  });
+}
+
+bindQuizOptions();
+setupSubjectsPage();
+bindTopicAccordion();
+ensureResourcePage();
+loadSubjects().catch(console.error);
+</script>
+
+</body>
+</html>
